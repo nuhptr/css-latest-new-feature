@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .btn { padding: 0.55rem 1rem; border-radius: 6px; border: 1px solid #30363d; background: #238636; color: #fff; cursor: pointer; }
       .modal { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 10px; padding: 1.5rem; max-width: 360px; }
    </style>
@@ -47,10 +118,70 @@
          <button id="closeBtn" class="btn">Close</button>
       </dialog>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>.modal,
+.modal::backdrop {
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+  /* THIS UPDATE */
+  transition-behavior: allow-discrete;
+}
+
+.modal {
+  transition-property: display, scale, translate, overlay;
+  translate: 0 100vh;
+
+  &amp;::backdrop {
+    transition-property: display, background-color, translate;
+    translate: 0 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.modal[open] {
+  scale: 1;
+  translate: 0 0;
+
+  &amp;::backdrop {
+    translate: 0 0;
+  }
+}
+
+@starting-style {
+  .modal[open] {
+    scale: 0;
+
+    &amp;::backdrop {
+      background-color: transparent;
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;button id=&quot;openBtn&quot; class=&quot;btn&quot;&gt;Open Modal&lt;/button&gt;
+&lt;dialog id=&quot;modal&quot; class=&quot;modal&quot;&gt;
+   &lt;h3 style=&quot;margin-top: 0;&quot;&gt;Animated Native Dialog&lt;/h3&gt;
+   &lt;p style=&quot;color: #8b949e;&quot;&gt;Uses &lt;code&gt;@starting-style&lt;/code&gt; and &lt;code&gt;transition-behavior: allow-discrete&lt;/code&gt;.&lt;/p&gt;
+   &lt;button id=&quot;closeBtn&quot; class=&quot;btn&quot;&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+      </div>
+   </details>
    <script>
-      const modal = document.getElementById('modal');
+const modal = document.getElementById('modal');
       document.getElementById('openBtn').addEventListener('click', () => modal.showModal());
       document.getElementById('closeBtn').addEventListener('click', () => modal.close());
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
    </script>
 </body>
 </html>
