@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .box { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem; border: 1px solid #30363d; }
       .tile { padding: 0.75rem 1rem; background: #21262d; border-radius: 6px; flex: 1; text-align: center; }
    </style>
@@ -47,5 +118,53 @@
          <div class="tile">Box 2</div>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>/* STYLE() - CHECK CUSTOM PROPERTY VALUES */
+.custom {
+  background: if(
+    style(--theme: dark): #161b22; style(--theme: light): #f0f6fc ;
+      else: #21262d;
+  );
+}
+
+/* FLEX DIRECTION BASED ON CONTAINER WIDTH */
+.custom-layout {
+  width: 100;
+  flex-direction: if(media(width &gt;= 300px): row ; else: column);
+}
+
+/* OLD WAY */
+.custom-layout {
+  flex: auto;
+  flex-direction: column;
+
+  @media (min-width: 300px) {
+    flex-direction: row;
+  }
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;div class=&quot;custom box&quot; style=&quot;--theme: dark; color: #e6edf3;&quot;&gt;--theme: dark&lt;/div&gt;
+&lt;div class=&quot;custom box&quot; style=&quot;--theme: light; color: #0d1117;&quot;&gt;--theme: light&lt;/div&gt;
+&lt;div class=&quot;custom-layout&quot; style=&quot;display: flex; gap: 0.5rem; margin-top: 1rem;&quot;&gt;
+   &lt;div class=&quot;tile&quot;&gt;Box 1&lt;/div&gt;
+   &lt;div class=&quot;tile&quot;&gt;Box 2&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>

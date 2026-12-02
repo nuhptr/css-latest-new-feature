@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .calendar > div { padding: 0.75rem; text-align: center; background: #21262d; }
    </style>
 </head>
@@ -47,5 +118,89 @@
          <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>/* GAP DECORATIONS - RULE LINES INSIDE GRID &amp; FLEXBOX GAPS */
+
+/* BASIC SHORTHAND RULE FOR BOTH COLUMNS AND ROWS */
+.grid-rules {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  rule: 2px solid #30363d;
+}
+
+/* INDEPENDENT COLUMN &amp; ROW RULES WITH REPEATING PATTERNS */
+.patterned-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  column-rule-color: repeat(2, #ef4444) #22c55e;
+  column-rule-width: 2px 6px;
+  column-rule-style: solid dotted;
+  row-rule: 2px dashed #3b82f6;
+}
+
+/* RULE BREAK, INSET, VISIBILITY &amp; OVERLAP CONTROLS */
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  column-rule: 3px solid #3b82f6;
+  row-rule: 3px solid #eab308;
+
+  /* normal | none | intersection */
+  rule-break: intersection;
+
+  /* POSITIVE INSETS, NEGATIVE OUTSETS, OR overlap-join */
+  rule-inset: overlap-join;
+
+  /* all | around | between */
+  rule-visibility-items: around;
+
+  /* row-over-column (DEFAULT) | column-over-row */
+  rule-overlap: column-over-row;
+}
+
+/* FLEXBOX ITEM DIVIDERS */
+.flex-nav {
+  display: flex;
+  gap: 24px;
+  column-rule: 3px solid #6b7280;
+}
+
+/* CALENDAR GRID LINES WITHOUT EMPTY-CELL ARTIFACTS */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  rule: 1px solid #9ca3af;
+  rule-inset: overlap-join;
+  rule-visibility-items: around;
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;nav class=&quot;flex-nav&quot; style=&quot;margin-bottom: 1.5rem;&quot;&gt;
+   &lt;span&gt;Home&lt;/span&gt;&lt;span&gt;Docs&lt;/span&gt;&lt;span&gt;Blog&lt;/span&gt;&lt;span&gt;Pricing&lt;/span&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;calendar&quot;&gt;
+   &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;
+   &lt;div&gt;8&lt;/div&gt;&lt;div&gt;9&lt;/div&gt;&lt;div&gt;10&lt;/div&gt;&lt;div&gt;11&lt;/div&gt;&lt;div&gt;12&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>

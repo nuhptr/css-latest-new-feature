@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
       .card { padding: 1rem; border-radius: 8px; border: 1px solid #30363d; }
       .preview-box { height: 96px; border-radius: 8px; margin-top: 0.75rem; }
@@ -52,5 +123,65 @@
          </div>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>/* LIGHT-DARK() WITH IMAGES &amp; GRADIENTS */
+
+:root {
+    color-scheme: light dark;
+}
+
+/* SWAP BACKGROUND IMAGE AUTOMATICALLY BY THEME */
+.theme-icon {
+    width: 64px;
+    height: 64px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: light-dark(url(&quot;./sun.svg&quot;), url(&quot;./moon.svg&quot;));
+}
+
+/* SWAP CSS GRADIENTS AUTOMATICALLY BY THEME */
+.hero-banner {
+    background-image: light-dark(
+        linear-gradient(135deg, #fee2e2, #fca5a5),
+        linear-gradient(135deg, #064e3b, #10b981)
+    );
+}
+
+/* FORCE A SPECIFIC THEME ON A SUBTREE */
+.force-light {
+    color-scheme: light;
+}
+
+.force-dark {
+    color-scheme: dark;
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;div class=&quot;grid&quot;&gt;
+   &lt;div class=&quot;card force-light&quot;&gt;
+      &lt;strong&gt;Light Mode&lt;/strong&gt;
+      &lt;div class=&quot;hero-banner preview-box&quot;&gt;&lt;/div&gt;
+   &lt;/div&gt;
+   &lt;div class=&quot;card force-dark&quot;&gt;
+      &lt;strong&gt;Dark Mode&lt;/strong&gt;
+      &lt;div class=&quot;hero-banner preview-box&quot;&gt;&lt;/div&gt;
+   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>

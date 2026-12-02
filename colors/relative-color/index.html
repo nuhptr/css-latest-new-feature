@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
    </style>
 </head>
 <body>
@@ -44,5 +115,46 @@
          <button class="btn" style="--bg-color: oklch(75% 0.17 150); color: #0d1117;">Green Button</button>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>.btn {
+    --bg-color: oklch(92% 0 0);
+
+    background: var(--bg-color);
+    /* UPDATE ON VAR */
+    border: 1px solid oklch(from var(--bg-color) calc(l - 0.15) c h);
+    outline: none;
+    cursor: pointer;
+    padding: 0.5em 1em;
+    border-radius: 0.3em;
+
+    &amp;:hover,
+    &amp;:focus-visible {
+        background-color: oklch(from var(--bg-color) calc(l - 0.075) c h);
+        box-shadow: 0 0 5px 0 oklch(from var(--bg-color) calc(l - 0.15) c h);
+    }
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;div style=&quot;display: flex; gap: 0.75rem; flex-wrap: wrap;&quot;&gt;
+   &lt;button class=&quot;btn&quot;&gt;Default Button&lt;/button&gt;
+   &lt;button class=&quot;btn&quot; style=&quot;--bg-color: oklch(72% 0.16 250); color: #fff;&quot;&gt;Blue Button&lt;/button&gt;
+   &lt;button class=&quot;btn&quot; style=&quot;--bg-color: oklch(75% 0.17 150); color: #0d1117;&quot;&gt;Green Button&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>

@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .layer-box { padding: 1rem; border-radius: 8px; background: #21262d; }
       code { color: #79c0ff; }
       .note { color: #8b949e; margin-bottom: 0; }
@@ -46,5 +117,51 @@
          <p class="note">Rules in later layers win regardless of selector specificity.</p>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>@layer reset, theme, defaults, layouts, components, utils;
+
+@import url(&quot;./theme.css&quot;);
+@import url(&quot;./servers-sidebar.css&quot;);
+@import url(&quot;./channels-sidebar.css&quot;);
+@import url(&quot;./chat.css&quot;);
+@import url(&quot;./chat-sidebar.css&quot;);
+
+@layer reset {
+    /* ... */
+}
+
+@layer defaults {
+    /* ... */
+}
+
+@layer layouts {
+    /* ... */
+}
+
+@layer utils {
+    /* ... */
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;div class=&quot;layer-box&quot;&gt;
+   &lt;p&gt;Layer order: &lt;code&gt;reset &amp;rarr; theme &amp;rarr; defaults &amp;rarr; layouts &amp;rarr; components &amp;rarr; utils&lt;/code&gt;.&lt;/p&gt;
+   &lt;p class=&quot;note&quot;&gt;Rules in later layers win regardless of selector specificity.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>

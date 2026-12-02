@@ -31,6 +31,77 @@
          padding: 1.5rem;
          max-width: 720px;
       }
+      .code-panel {
+         margin-top: 1.5rem;
+         max-width: 720px;
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         overflow: hidden;
+      }
+      .code-panel summary {
+         cursor: pointer;
+         padding: 0.85rem 1.15rem;
+         font-weight: 600;
+         font-size: 0.95rem;
+         color: #79c0ff;
+         user-select: none;
+         list-style: none;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .code-panel summary::after {
+         content: "▼";
+         font-size: 0.75rem;
+         color: #8b949e;
+         transition: transform 150ms;
+      }
+      .code-panel[open] summary::after {
+         transform: rotate(180deg);
+      }
+      .code-panel[open] summary {
+         border-bottom: 1px solid #30363d;
+      }
+      .code-block {
+         border-bottom: 1px solid #21262d;
+      }
+      .code-block:last-child {
+         border-bottom: none;
+      }
+      .code-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0.5rem 1.15rem;
+         background: #0d1117;
+         font-size: 0.8rem;
+         color: #8b949e;
+      }
+      .copy-btn {
+         background: #21262d;
+         color: #e6edf3;
+         border: 1px solid #30363d;
+         border-radius: 6px;
+         padding: 0.2rem 0.6rem;
+         font-size: 0.75rem;
+         cursor: pointer;
+      }
+      .copy-btn:hover {
+         border-color: #58a6ff;
+      }
+      .code-panel pre {
+         margin: 0;
+         padding: 1rem 1.15rem;
+         overflow-x: auto;
+         background: #0d1117;
+         font-size: 0.85rem;
+         line-height: 1.5;
+      }
+      .code-panel code {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         color: #e6edf3;
+      }
       .board { display: flex; gap: 1.25rem; flex-wrap: wrap; padding: 1rem 0; }
       .note { width: 130px; height: 110px; padding: 0.75rem; border-radius: 6px; color: #0d1117; font-weight: 600; display: grid; place-items: center; text-align: center; }
    </style>
@@ -47,5 +118,71 @@
          <div class="sticky-note note">Refresh Me!</div>
       </div>
    </div>
+   <details class="code-panel">
+      <summary>Show Code (CSS &amp; HTML)</summary>
+      <div class="code-block">
+         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>/* RANDOM() - NATIVE CSS RANDOM VALUES WITHOUT JAVASCRIPT */
+
+/* RANDOM SIZE, TILT, AND COLOR HUE */
+.random-box {
+  width: random(40px, 120px);
+  height: random(40px, 120px);
+  rotate: random(-30deg, 30deg);
+  background-color: hsl(random(0, 360) 75% 55%);
+}
+
+/* STICKY NOTE BOARD WITH DISCRETE STEP VALUES */
+/* PICKS FROM 0, 60, 120, 180, OR 240 */
+.sticky-note {
+  --hue: random(0, 240, 60);
+
+  background-color: hsl(var(--hue) 85% 75%);
+  rotate: random(-6deg, 6deg);
+  translate: random(-12px, 12px) random(-12px, 12px);
+}
+
+/* PURE CSS SNOWFALL EFFECT */
+.snowflake {
+  --size: random(4px, 12px);
+
+  position: fixed;
+  top: -20px;
+  left: random(0vw, 100vw);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: random(0.3, 0.9);
+  animation: snowfall random(4s, 12s) linear infinite;
+  animation-delay: random(-12s, 0s);
+}
+
+@keyframes snowfall {
+  to {
+    translate: random(-40px, 40px) 105vh;
+  }
+}</code></pre>
+      </div>
+      <div class="code-block">
+         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         <pre><code>&lt;div class=&quot;board&quot;&gt;
+   &lt;div class=&quot;sticky-note note&quot;&gt;Ship CSS Demos&lt;/div&gt;
+   &lt;div class=&quot;sticky-note note&quot;&gt;Try random()&lt;/div&gt;
+   &lt;div class=&quot;sticky-note note&quot;&gt;Zero JS Math&lt;/div&gt;
+   &lt;div class=&quot;sticky-note note&quot;&gt;Refresh Me!&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+   </details>
+   <script>
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+         btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+         });
+      });
+   </script>
 </body>
 </html>
