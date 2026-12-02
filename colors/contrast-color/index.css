@@ -1,0 +1,22 @@
+/* CONTRAST-COLOR() - AUTOMATIC ACCESSIBLE TEXT COLOR */
+
+/* STATIC BACKGROUND COLORS */
+.badge-yellow {
+    background-color: #facc15;
+    color: contrast-color(#facc15);
+}
+
+.badge-purple {
+    background-color: #6b21a8;
+    color: contrast-color(#6b21a8);
+}
+
+/* DYNAMIC USER-PICKED COLOR LABEL */
+.user-label {
+    --bg: #1e3a8a;
+
+    background-color: var(--bg);
+    color: contrast-color(var(--bg));
+    padding: 6px 12px;
+    border-radius: 6px;
+}

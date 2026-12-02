@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>scroll-state() Container Queries — CSS Latest Features</title>
+   <link rel="stylesheet" href="./stuck.css" />
+   <link rel="stylesheet" href="./snap.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .scroll-box { height: 220px; overflow-y: auto; border: 1px solid #30363d; border-radius: 8px; }
+      .header { position: sticky; top: 0; }
+      .header-inner { padding: 0.75rem 1rem; background: #21262d; color: #e6edf3; font-weight: 600; transition: background 200ms; }
+      .filler { height: 520px; padding: 1rem; color: #8b949e; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>scroll-state() Container Queries</h1>
+   <p class="desc">Style a sticky header when stuck to the top edge using @container scroll-state(stuck: top).</p>
+   <div class="demo">
+      <div class="scroll-box">
+         <div class="header">
+            <div class="header-inner">Scroll down — I change when stuck!</div>
+         </div>
+         <div class="filler">Scrollable content area...</div>
+      </div>
+   </div>
+</body>
+</html>

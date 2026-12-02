@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>contrast-color() — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .row, .picker-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+      .picker-row { margin-top: 1.25rem; }
+      .pill { padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>contrast-color()</h1>
+   <p class="desc">Automatically picks accessible black or white text for any background color.</p>
+   <div class="demo">
+      <div class="row">
+         <span class="pill badge-yellow">Yellow Background</span>
+         <span class="pill badge-purple">Purple Background</span>
+      </div>
+      <div class="picker-row">
+         <label>Pick any color: <input type="color" id="bgPicker" value="#1e3a8a" /></label>
+         <span class="user-label" id="userLabel">Dynamic Label</span>
+      </div>
+   </div>
+   <script>
+      const picker = document.getElementById('bgPicker');
+      const label = document.getElementById('userLabel');
+      picker.addEventListener('input', () => label.style.setProperty('--bg', picker.value));
+   </script>
+</body>
+</html>

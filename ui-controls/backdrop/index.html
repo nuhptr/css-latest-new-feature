@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>::backdrop &amp; @starting-style — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .btn { padding: 0.55rem 1rem; border-radius: 6px; border: 1px solid #30363d; background: #238636; color: #fff; cursor: pointer; }
+      .modal { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 10px; padding: 1.5rem; max-width: 360px; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>::backdrop &amp; @starting-style</h1>
+   <p class="desc">Smoothly animate a native &lt;dialog&gt; and its ::backdrop with transition-behavior: allow-discrete.</p>
+   <div class="demo">
+      <button id="openBtn" class="btn">Open Modal</button>
+      <dialog id="modal" class="modal">
+         <h3 style="margin-top: 0;">Animated Native Dialog</h3>
+         <p style="color: #8b949e;">Uses <code>@starting-style</code> and <code>transition-behavior: allow-discrete</code>.</p>
+         <button id="closeBtn" class="btn">Close</button>
+      </dialog>
+   </div>
+   <script>
+      const modal = document.getElementById('modal');
+      document.getElementById('openBtn').addEventListener('click', () => modal.showModal());
+      document.getElementById('closeBtn').addEventListener('click', () => modal.close());
+   </script>
+</body>
+</html>

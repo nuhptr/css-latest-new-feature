@@ -1,0 +1,45 @@
+/* SYMBOLS() - CUSTOM LIST MARKERS & COUNTER SYSTEMS */
+
+/* CYCLIC - REPEATS SYMBOLS FOREVER */
+.list-cyclic {
+  list-style-type: symbols(cyclic "🔴" "🟢" "🔵");
+}
+
+/* FIXED - USES SYMBOLS ONCE, THEN FALLS BACK TO DECIMAL */
+.list-fixed {
+  list-style-type: symbols(fixed "🥇" "🥈" "🥉");
+}
+
+/* SYMBOLIC - DOUBLES/STACKS SYMBOLS ON EACH PASS (*, †, **, ††) */
+.list-symbolic {
+  list-style-type: symbols(symbolic "*" "†");
+}
+
+/* ALPHABETIC - INTERLEAVES LETTERS (a, b, aa, ab, ba, bb) */
+.list-alphabetic {
+  list-style-type: symbols(alphabetic "a" "b");
+}
+
+/* NUMERIC - SKIPS LEADING FIRST SYMBOL LIKE BASE-N NUMBERS */
+.list-numeric {
+  list-style-type: symbols(numeric "0" "1" "2");
+}
+
+/* FOOTNOTES WITH CUSTOM COUNTER */
+.article {
+  counter-reset: footnote;
+}
+
+.footnote-ref {
+  counter-increment: footnote;
+}
+
+.footnote-ref::after {
+  content: counter(footnote, symbols(symbolic "*" "†" "‡" "§"));
+  vertical-align: super;
+  font-size: 0.75em;
+}
+
+.footnotes {
+  list-style-type: symbols(symbolic "*" "†" "‡" "§");
+}

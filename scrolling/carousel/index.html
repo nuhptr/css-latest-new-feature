@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>CSS Carousel — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .carousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+      .item { flex: 0 0 80%; height: 160px; scroll-snap-align: center; background: linear-gradient(135deg, #1f6feb, #8957e5); border-radius: 10px; display: grid; place-items: center; font-size: 1.25rem; font-weight: 700; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>CSS Carousel</h1>
+   <p class="desc">Native carousel with ::scroll-marker and ::scroll-button pseudo-elements.</p>
+   <div class="demo">
+      <div class="carousel">
+         <div class="item">Slide 1</div>
+         <div class="item">Slide 2</div>
+         <div class="item">Slide 3</div>
+         <div class="item">Slide 4</div>
+      </div>
+   </div>
+</body>
+</html>

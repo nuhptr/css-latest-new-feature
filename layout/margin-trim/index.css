@@ -1,0 +1,29 @@
+/* MARGIN TRIM - REMOVE EXCESS MARGIN ON FIRST/LAST CHILDREN */
+
+/* TRIM TOP AND BOTTOM MARGINS IN A VERTICAL STACK */
+.stack {
+  margin-trim: block;
+}
+
+.stack > p {
+  margin-block: 40px;
+}
+
+/* TRIM ONLY THE START (TOP) MARGIN */
+.stack-start {
+  margin-trim: block-start;
+}
+
+/* TRIM ONLY THE END (BOTTOM) MARGIN */
+.stack-end {
+  margin-trim: block-end;
+}
+
+/* TRIM LEFT AND RIGHT MARGINS IN A HORIZONTAL FLOW */
+.row {
+  margin-trim: inline;
+}
+
+.row > .item {
+  margin-inline: 16px;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>text-overflow — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .box { max-width: 340px; padding: 0.6rem 0.85rem; background: #21262d; border-radius: 6px; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>text-overflow</h1>
+   <p class="desc">Custom overflow strings and two-value scroll edge indicators.</p>
+   <div class="demo">
+      <p class="box truncate-custom">This long sentence will truncate with a custom [more] string instead of ellipsis.</p>
+      <p class="box truncate-arrow">This long sentence will truncate with a custom arrow indicator at the end.</p>
+      <p class="box scroll-fade-text">Scroll horizontally through this long line of text to see start and end overflow markers appear dynamically.</p>
+   </div>
+</body>
+</html>

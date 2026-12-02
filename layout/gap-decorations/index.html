@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Gap Decorations — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .calendar > div { padding: 0.75rem; text-align: center; background: #21262d; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>Gap Decorations</h1>
+   <p class="desc">Draw customizable rule lines inside Grid and Flexbox gaps without extra wrapper borders.</p>
+   <div class="demo">
+      <nav class="flex-nav" style="margin-bottom: 1.5rem;">
+         <span>Home</span><span>Docs</span><span>Blog</span><span>Pricing</span>
+      </nav>
+      <div class="calendar">
+         <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+         <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+      </div>
+   </div>
+</body>
+</html>
