@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Custom Select (appearance: base-select) — CSS Latest Features</title>
+   <link rel="stylesheet" href="./base-select.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      label { display: block; margin-bottom: 0.5rem; }
+      .styled-select { padding: 0.5rem 0.75rem; background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; min-width: 200px; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>Custom Select (appearance: base-select)</h1>
+   <p class="desc">Style native &lt;select&gt; dropdowns and ::picker(select) without custom JS widgets.</p>
+   <div class="demo">
+      <label for="framework">Choose a tool:</label>
+      <select id="framework" class="styled-select">
+         <option value="css">Pure CSS</option>
+         <option value="astro">Astro</option>
+         <option value="vite">Vite</option>
+      </select>
+   </div>
+</body>
+</html>

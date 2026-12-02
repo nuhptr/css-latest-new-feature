@@ -1,0 +1,31 @@
+/* LIGHT-DARK() WITH IMAGES & GRADIENTS */
+
+:root {
+    color-scheme: light dark;
+}
+
+/* SWAP BACKGROUND IMAGE AUTOMATICALLY BY THEME */
+.theme-icon {
+    width: 64px;
+    height: 64px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: light-dark(url("./sun.svg"), url("./moon.svg"));
+}
+
+/* SWAP CSS GRADIENTS AUTOMATICALLY BY THEME */
+.hero-banner {
+    background-image: light-dark(
+        linear-gradient(135deg, #fee2e2, #fca5a5),
+        linear-gradient(135deg, #064e3b, #10b981)
+    );
+}
+
+/* FORCE A SPECIFIC THEME ON A SUBTREE */
+.force-light {
+    color-scheme: light;
+}
+
+.force-dark {
+    color-scheme: dark;
+}

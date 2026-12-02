@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>sibling-index() &amp; sibling-count() — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .bars { display: flex; align-items: flex-end; gap: 8px; height: 240px; }
+      .bars > div { width: 36px; border-radius: 6px 6px 0 0; }
+      .avatar { width: 44px; height: 44px; border-radius: 50%; background: #21262d; border: 2px solid #58a6ff; display: grid; place-items: center; font-weight: 700; margin-left: -12px; position: relative; }
+      .avatar:first-child { margin-left: 0; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>sibling-index() &amp; sibling-count()</h1>
+   <p class="desc">Dynamic bar heights, rainbow hues, and reverse-stacked avatars using sibling math.</p>
+   <div class="demo">
+      <div class="bars">
+         <div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="avatar-stack" style="display: flex; margin-top: 1.5rem;">
+         <div class="avatar">A</div>
+         <div class="avatar">B</div>
+         <div class="avatar">C</div>
+         <div class="avatar">D</div>
+      </div>
+   </div>
+</body>
+</html>

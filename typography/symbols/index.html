@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>symbols() — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+      ul, ol { padding-left: 1.5rem; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>symbols()</h1>
+   <p class="desc">Custom list markers and footnote counters using cyclic, fixed, symbolic, alphabetic, and numeric systems.</p>
+   <div class="demo">
+      <div class="cols">
+         <div>
+            <strong>cyclic</strong>
+            <ul class="list-cyclic"><li>One</li><li>Two</li><li>Three</li><li>Four</li></ul>
+         </div>
+         <div>
+            <strong>fixed</strong>
+            <ol class="list-fixed"><li>Gold</li><li>Silver</li><li>Bronze</li><li>Fourth</li></ol>
+         </div>
+         <div>
+            <strong>symbolic</strong>
+            <ol class="list-symbolic"><li>First</li><li>Second</li><li>Third</li><li>Fourth</li></ol>
+         </div>
+      </div>
+   </div>
+</body>
+</html>

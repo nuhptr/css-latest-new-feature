@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Container Queries — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .card { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; background: #21262d; border-radius: 8px; overflow: hidden; }
+      .thumb { background: linear-gradient(135deg, #1f6feb, #8957e5); display: grid; place-items: center; font-weight: 600; min-height: 150px; }
+      .card-body { padding: 1rem; }
+      .card-footer button { padding: 0.45rem 0.9rem; border: none; border-radius: 6px; background: #238636; color: #fff; cursor: pointer; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>Container Queries</h1>
+   <p class="desc">Resize the container below to switch the card layout at width &lt;= 450px.</p>
+   <div class="demo">
+      <div class="card-container" style="resize: horizontal; overflow: auto; border: 1px dashed #30363d; padding: 1rem; width: 520px; max-width: 100%;">
+         <div class="card">
+            <div class="thumb">House Photo</div>
+            <div class="card-body">
+               <h3 style="margin: 0 0 0.5rem;">Modern Villa</h3>
+               <p style="margin: 0 0 1rem; color: #8b949e;">Responds to container width, not viewport width.</p>
+               <div class="card-footer"><button>View Details</button></div>
+            </div>
+         </div>
+      </div>
+   </div>
+</body>
+</html>

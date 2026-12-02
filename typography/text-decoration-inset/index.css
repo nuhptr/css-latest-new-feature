@@ -1,0 +1,45 @@
+/* TEXT-DECORATION-INSET - SHORTEN, EXTEND, OR ANIMATE UNDERLINES */
+
+/* INSET BOTH ENDS OF AN UNDERLINE */
+.underline-inset {
+  text-decoration: underline;
+  text-decoration-inset: 0.5em;
+}
+
+/* EXTEND (OUTSET) UNDERLINE PAST TEXT BOUNDARIES */
+.underline-outset {
+  text-decoration: underline;
+  text-decoration-inset: -0.25em;
+}
+
+/* TWO-VALUE SYNTAX (<START> <END>) */
+.underline-asymmetric {
+  text-decoration: underline;
+  text-decoration-inset: 0.25em 1em;
+}
+
+/* AUTO - SEPARATES ADJACENT LINK UNDERLINES AUTOMATICALLY */
+.adjacent-link {
+  text-decoration: underline;
+  text-decoration-inset: auto;
+}
+
+/* CENTER-GROWING HOVER UNDERLINE ANIMATION */
+.nav-link {
+  text-decoration: underline 2px currentColor;
+  text-underline-offset: 4px;
+  text-decoration-inset: 50%;
+  transition: text-decoration-inset 250ms ease;
+}
+
+.nav-link:hover {
+  text-decoration-inset: 0%;
+}
+
+/* HIGHLIGHT EFFECT WITH OFFSET & SKIP-INK */
+.highlight-text {
+  text-decoration: underline 0.8em #fde047;
+  text-underline-offset: -0.6em;
+  text-decoration-skip-ink: none;
+  text-decoration-inset: -0.15em;
+}

@@ -1,0 +1,41 @@
+/* RANDOM() - NATIVE CSS RANDOM VALUES WITHOUT JAVASCRIPT */
+
+/* RANDOM SIZE, TILT, AND COLOR HUE */
+.random-box {
+  width: random(40px, 120px);
+  height: random(40px, 120px);
+  rotate: random(-30deg, 30deg);
+  background-color: hsl(random(0, 360) 75% 55%);
+}
+
+/* STICKY NOTE BOARD WITH DISCRETE STEP VALUES */
+/* PICKS FROM 0, 60, 120, 180, OR 240 */
+.sticky-note {
+  --hue: random(0, 240, 60);
+
+  background-color: hsl(var(--hue) 85% 75%);
+  rotate: random(-6deg, 6deg);
+  translate: random(-12px, 12px) random(-12px, 12px);
+}
+
+/* PURE CSS SNOWFALL EFFECT */
+.snowflake {
+  --size: random(4px, 12px);
+
+  position: fixed;
+  top: -20px;
+  left: random(0vw, 100vw);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: random(0.3, 0.9);
+  animation: snowfall random(4s, 12s) linear infinite;
+  animation-delay: random(-12s, 0s);
+}
+
+@keyframes snowfall {
+  to {
+    translate: random(-40px, 40px) 105vh;
+  }
+}

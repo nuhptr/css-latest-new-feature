@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>scroll-snap-type: pair — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .map-viewport { height: 240px; border: 1px solid #30363d; border-radius: 8px; }
+      .map-canvas { position: relative; width: 640px; height: 560px; background: radial-gradient(circle, #21262d 1px, transparent 1px); background-size: 24px 24px; }
+      .map-waypoint { position: absolute; padding: 0.75rem 1.25rem; background: #1f6feb; border-radius: 8px; font-weight: 600; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>scroll-snap-type: pair</h1>
+   <p class="desc">Snap directly to paired 2D X/Y waypoint coordinates instead of snapping axes independently.</p>
+   <div class="demo">
+      <div class="map-viewport">
+         <div class="map-canvas">
+            <div class="map-waypoint" style="top: 40px; left: 40px;">Point A</div>
+            <div class="map-waypoint" style="top: 220px; left: 320px;">Point B</div>
+            <div class="map-waypoint" style="top: 420px; left: 140px;">Point C</div>
+         </div>
+      </div>
+   </div>
+</body>
+</html>

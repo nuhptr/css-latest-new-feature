@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>progress() — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .track { height: 18px; background: #21262d; border-radius: 999px; overflow: hidden; }
+      .progress-bar { height: 100%; border-radius: 999px; transition: width 100ms linear; }
+      .slider { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.9rem; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>progress()</h1>
+   <p class="desc">Normalize any value between min and max into a 0–1 ratio for bars, thresholds, and fluid sizing.</p>
+   <div class="demo">
+      <div class="track"><div class="progress-bar" id="bar"></div></div>
+      <label class="slider">Value: <input type="range" id="val" min="0" max="100" value="65" /> <span id="out">65</span>%</label>
+      <div class="card-wrapper" style="resize: horizontal; overflow: auto; border: 1px dashed #30363d; margin-top: 1.25rem; width: 420px; max-width: 100%;">
+         <div class="card" style="display: flex; align-items: center;">
+            <div class="avatar" style="aspect-ratio: 1; background: #58a6ff; flex-shrink: 0;"></div>
+            <div>Fluidly scales padding, gap, font-size, and avatar radius as you resize.</div>
+         </div>
+      </div>
+   </div>
+   <script>
+      const slider = document.getElementById('val');
+      const bar = document.getElementById('bar');
+      const out = document.getElementById('out');
+      slider.addEventListener('input', () => {
+         bar.style.setProperty('--value', slider.value);
+         out.textContent = slider.value;
+      });
+   </script>
+</body>
+</html>

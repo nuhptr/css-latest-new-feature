@@ -1,0 +1,43 @@
+/* ALPHA() - ADJUST TRANSPARENCY OF ANY COLOR WHILE PRESERVING COLOR SPACE */
+
+:root {
+    --brand: #7c3aed;
+    --danger: #ef4444;
+}
+
+/* OPACITY SCALE FROM A SINGLE COLOR TOKEN */
+.swatch-100 {
+    background-color: alpha(from var(--brand) / 100%);
+}
+
+.swatch-75 {
+    background-color: alpha(from var(--brand) / 75%);
+}
+
+.swatch-50 {
+    background-color: alpha(from var(--brand) / 50%);
+}
+
+.swatch-25 {
+    background-color: alpha(from var(--brand) / 25%);
+}
+
+/* DESIGN SYSTEM ALERT & BUTTON STATES FROM ONE VARIABLE */
+.alert-danger {
+    color: alpha(from var(--danger) / 95%);
+    border: 1px solid alpha(from var(--danger) / 40%);
+    background-color: alpha(from var(--danger) / 12%);
+}
+
+.btn-danger {
+    background-color: alpha(from var(--danger) / 85%);
+}
+
+.btn-danger:hover {
+    background-color: alpha(from var(--danger) / 100%);
+}
+
+/* RELATIVE ALPHA CALCULATION */
+.soft-shadow {
+    box-shadow: 0 4px 12px alpha(from var(--brand) / calc(alpha * 0.5));
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>light-dark() with Images &amp; Gradients — CSS Latest Features</title>
+   <link rel="stylesheet" href="./index.css" />
+   <style>
+      body {
+         font-family: system-ui, -apple-system, sans-serif;
+         background: #0d1117;
+         color: #e6edf3;
+         margin: 0;
+         padding: 2rem;
+         line-height: 1.5;
+      }
+      .back-link {
+         display: inline-block;
+         margin-bottom: 1.5rem;
+         color: #58a6ff;
+         text-decoration: none;
+         font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .desc { color: #8b949e; margin: 0 0 1.5rem; }
+      .demo {
+         background: #161b22;
+         border: 1px solid #30363d;
+         border-radius: 10px;
+         padding: 1.5rem;
+         max-width: 720px;
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+      .card { padding: 1rem; border-radius: 8px; border: 1px solid #30363d; }
+      .preview-box { height: 96px; border-radius: 8px; margin-top: 0.75rem; }
+   </style>
+</head>
+<body>
+   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+   <h1>light-dark() with Images &amp; Gradients</h1>
+   <p class="desc">Swap background images and CSS gradients automatically by color-scheme.</p>
+   <div class="demo">
+      <div class="grid">
+         <div class="card force-light">
+            <strong>Light Mode</strong>
+            <div class="hero-banner preview-box"></div>
+         </div>
+         <div class="card force-dark">
+            <strong>Dark Mode</strong>
+            <div class="hero-banner preview-box"></div>
+         </div>
+      </div>
+   </div>
+</body>
+</html>
