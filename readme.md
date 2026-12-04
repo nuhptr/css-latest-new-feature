@@ -2,6 +2,8 @@
 
 Kumpulan **32 fitur CSS modern** yang dikelompokkan rapi ke dalam **9 kategori**. Setiap fitur dilengkapi contoh file CSS, demo HTML interaktif, serta panel **Show Code (CSS & HTML)** yang bisa langsung disalin.
 
+<img src="https://github.com/user-attachments/assets/11566dfd-32bc-4541-a0b3-1d7b7bd210b7" alt="HTML & CSS Mastery Banner" width="100%" />
+
 ## Cara Menjalankan Preview Lokal
 
 Jalankan static server dari root repository lalu buka `index.html`:
