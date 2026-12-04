@@ -1,0 +1,18 @@
+@import "../../demo.css";
+
+.player-shell {
+   padding: 1rem;
+   border-radius: 8px;
+   transition: background 200ms;
+
+   video {
+      width: 100%;
+      border-radius: 6px;
+      background: #000;
+   }
+
+   .hint {
+      margin: 0.75rem 0 0;
+      font-size: 0.9rem;
+   }
+}

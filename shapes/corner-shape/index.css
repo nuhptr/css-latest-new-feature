@@ -1,22 +1,33 @@
-/* ALL BORDER VALUES IN EXAMPLE PURPOSE AND YOU CAN ADJUST BASED ON YOUR NEEDS */
+/**
+ * Fitur: corner-shape
+ * Fungsi: Memodifikasi bentuk sudut kotak melampaui border-radius melingkar standar, mendukung bentuk squircle, bevel, scoop, notch, hingga superellipse.
+ * Sintaks: corner-shape: round | squircle | bevel | scoop | notch;
+ */
+
+/* CATATAN: corner-shape MEMBUTUHKAN border-radius > 0 AGAR BENTUK SUDUTNYA TERLIHAT */
 
 .squircle {
-    border-radius: 120px;
-    corner-shape: squircle;
+   border-radius: 36px;
+   corner-shape: squircle;
 }
+
 .bevel {
-    border-radius: 120px;
-    corner-shape: bevel;
+   border-radius: 36px;
+   corner-shape: bevel;
 }
+
 .notch {
-    border-radius: 0px;
-    corner-shape: notch;
+   border-radius: 32px;
+   corner-shape: notch;
 }
+
 .scoop {
-    border-radius: 105px;
-    corner-shape: scoop;
+   border-radius: 36px;
+   corner-shape: scoop;
 }
+
+/* KOMBINASI 4 SUDUT BERBEDA (ATAS-KIRI, ATAS-KANAN, BAWAH-KANAN, BAWAH-KIRI) */
 .mixed {
-    border-radius: 70px;
-    corner-shape: mixed;
+   border-radius: 36px;
+   corner-shape: round bevel scoop notch;
 }

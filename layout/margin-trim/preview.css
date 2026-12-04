@@ -1,0 +1,13 @@
+@import "../../demo.css";
+
+.stack-demo {
+   border: 1px dashed #58a6ff;
+   border-radius: 8px;
+   padding-inline: 1rem;
+
+   > p {
+      background: #21262d;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+   }
+}

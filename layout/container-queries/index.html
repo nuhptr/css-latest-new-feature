@@ -1,33 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Container Queries — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>Container Queries</h1>
-    <p class="desc">Resize the container below to switch the card layout at width &lt;= 450px.</p>
-    <div class="demo">
-        <div class="card-container resize-panel">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Container Queries — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>Container Queries</h1>
+      <p class="desc">Resize the container below to switch the card layout at width &lt;= 450px.</p>
+      <div class="demo">
+         <div class="card-container resize-panel">
             <div class="card">
-                <div class="thumb">House Photo</div>
-                <div class="card-body">
-                    <h3>Modern Villa</h3>
-                    <p>Responds to container width, not viewport width.</p>
-                    <div class="card-footer"><button type="button">View Details</button></div>
-                </div>
+               <div class="thumb">House Photo</div>
+               <div class="card-body">
+                  <h3>Modern Villa</h3>
+                  <p>Responds to container width, not viewport width.</p>
+                  <div class="card-footer"><button type="button">View Details</button></div>
+               </div>
             </div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>.card-footer button:hover {
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: CSS Container Queries
+ * Fungsi: Mengubah gaya komponen berdasarkan ukuran container induknya, bukan ukuran layar viewport, sehingga komponen benar-benar modular di layout mana pun.
+ * Sintaks: container: &lt;name&gt; / inline-size; @container &lt;name&gt; (width &lt;= 450px) { ... }
+ */
+
+.card-footer button:hover {
     background-color: hsl(209, 100%, 65%);
 }
 
@@ -54,9 +63,12 @@
         gap: 0;
     }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;card-container resize-panel&quot;&gt;
     &lt;div class=&quot;card&quot;&gt;
         &lt;div class=&quot;thumb&quot;&gt;House Photo&lt;/div&gt;
@@ -67,17 +79,17 @@
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

@@ -1,67 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@layer — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>@layer</h1>
-    <p class="desc">Explicit cascade layer ordering with @layer.</p>
-    <div class="demo">
-        <div class="layer-box">
-            <p>Layer order: <code>reset &rarr; theme &rarr; defaults &rarr; layouts &rarr; components &rarr; utils</code>.</p>
-            <p class="note">Rules in later layers win regardless of selector specificity.</p>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>@layer reset, theme, defaults, layouts, components, utils;
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>@layer — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>@layer</h1>
+      <p class="desc">Explicit cascade layer ordering with @layer.</p>
+      <div class="demo">
+         <div class="layer-box">
+            <p>
+               Urutan layer:
+               <code>
+                  reset &rarr; theme &rarr; defaults &rarr; layouts &rarr; components &rarr; utils
+               </code>
+               .
+            </p>
+            <p class="note is-muted">
+               Class
+               <code>.is-primary</code>
+               (1 class di
+               <code>@layer utils</code>
+               ) tetap menang menimpa
+               <code>.layer-box .layer-btn</code>
+               (2 class di
+               <code>@layer components</code>
+               ) tanpa
+               <code>!important</code>
+               .
+            </p>
+            <div class="layer-actions">
+               <button class="layer-btn" type="button">Default (@layer components)</button>
+               <button class="layer-btn is-primary" type="button">Override (@layer utils)</button>
+            </div>
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: @layer (CSS Cascade Layers)
+ * Fungsi: Mengatur urutan prioritas cascade CSS secara eksplisit berdasarkan layer, bukan sekadar specificity selector. Layer yang dideklarasikan lebih akhir akan menimpa layer sebelumnya.
+ * Sintaks: @layer reset, theme, defaults, layouts, components, utils;
+ */
 
-@import url(&quot;./theme.css&quot;);
-@import url(&quot;./servers-sidebar.css&quot;);
-@import url(&quot;./channels-sidebar.css&quot;);
-@import url(&quot;./chat.css&quot;);
-@import url(&quot;./chat-sidebar.css&quot;);
+/* 1. TENTUKAN URUTAN PRIORITAS LAYER (KIRI = PALING RENDAH, KANAN = PALING TINGGI) */
+@layer reset, theme, defaults, layouts, components, utils;
 
+/* 2. RESET — PRIORITAS PALING RENDAH (BERSIHKAN DEFAULT BROWSER) */
 @layer reset {
-    /* ... */
+    .layer-box * {
+        box-sizing: border-box;
+        margin: 0;
+    }
 }
 
+/* 3. THEME — TOKEN WARNA &amp; VARIABEL TEMA GLOBAL */
+@layer theme {
+    :root {
+        --layer-surface: #21262d;
+        --layer-accent: #238636;
+        --layer-muted: #8b949e;
+    }
+}
+
+/* 4. DEFAULTS — GAYA DASAR ELEMEN SEBELUM DITIMPA KOMPONEN */
 @layer defaults {
-    /* ... */
+    .layer-box p {
+        color: #e6edf3;
+        margin-bottom: 0.75rem;
+    }
 }
 
+/* 5. LAYOUTS — ATURAN STRUKTUR &amp; JARAK ANTAR ELEMEN */
 @layer layouts {
-    /* ... */
+    .layer-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
 }
 
+/* 6. COMPONENTS — GAYA KOMPONEN (SPECIFICITY TINGGI: 2 CLASS) */
+@layer components {
+    .layer-box .layer-btn {
+        background: #6e7681;
+        color: #ffffff;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+}
+
+/* 7. UTILS — PRIORITAS TERTINGGI! */
+/* MESKIPUN HANYA 1 CLASS (.is-primary), TETAP MENANG MENIMPA .layer-box .layer-btn TANPA !important */
 @layer utils {
-    /* ... */
+    .is-primary {
+        background: var(--layer-accent);
+    }
+
+    .is-muted {
+        color: var(--layer-muted);
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;layer-box&quot;&gt;
-    &lt;p&gt;Layer order: &lt;code&gt;reset &amp;rarr; theme &amp;rarr; defaults &amp;rarr; layouts &amp;rarr; components &amp;rarr; utils&lt;/code&gt;.&lt;/p&gt;
-    &lt;p class=&quot;note&quot;&gt;Rules in later layers win regardless of selector specificity.&lt;/p&gt;
+    &lt;p&gt;Urutan layer: &lt;code&gt;reset &amp;rarr; theme &amp;rarr; defaults &amp;rarr; layouts &amp;rarr; components &amp;rarr; utils&lt;/code&gt;.&lt;/p&gt;
+    &lt;p class=&quot;note is-muted&quot;&gt;Class &lt;code&gt;.is-primary&lt;/code&gt; tetap menang menimpa &lt;code&gt;.layer-box .layer-btn&lt;/code&gt; tanpa &lt;code&gt;!important&lt;/code&gt;.&lt;/p&gt;
+    &lt;div class=&quot;layer-actions&quot;&gt;
+        &lt;button class=&quot;layer-btn&quot; type=&quot;button&quot;&gt;Default (@layer components)&lt;/button&gt;
+        &lt;button class=&quot;layer-btn is-primary&quot; type=&quot;button&quot;&gt;Override (@layer utils)&lt;/button&gt;
+    &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

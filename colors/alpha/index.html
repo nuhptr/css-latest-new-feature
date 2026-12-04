@@ -1,40 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>alpha() — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>alpha()</h1>
-    <p class="desc">Adjust transparency of any color token while preserving its color space.</p>
-    <div class="demo">
-        <div class="swatches">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>alpha() — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>alpha()</h1>
+      <p class="desc">Adjust transparency of any color token while preserving its color space.</p>
+      <div class="demo">
+         <div class="swatches">
             <div class="swatch swatch-100">100%</div>
             <div class="swatch swatch-75">75%</div>
             <div class="swatch swatch-50">50%</div>
             <div class="swatch swatch-25">25%</div>
-        </div>
-        <div class="alert-danger alert-box">
-            Single <code>--danger</code> variable drives text, border, and background opacity.
-        </div>
-        <button class="btn-danger action-btn" type="button">Hover me</button>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* ALPHA() - ADJUST TRANSPARENCY OF ANY COLOR WHILE PRESERVING COLOR SPACE */
+         </div>
+         <div class="alert-danger alert-box">
+            Single
+            <code>--danger</code>
+            variable drives text, border, and background opacity.
+         </div>
+         <button class="btn-danger action-btn" type="button">Hover me</button>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: alpha() Color Function
+ * Fungsi: Mengubah tingkat transparansi (alpha channel) dari warna atau variabel warna apa pun tanpa mengubah color space aslinya (oklch, display-p3, hex, dll).
+ * Sintaks: alpha(from &lt;color&gt; / &lt;alpha-value&gt;)
+ */
 
 :root {
     --brand: #7c3aed;
     --danger: #ef4444;
 }
 
-/* OPACITY SCALE FROM A SINGLE COLOR TOKEN */
+/* SKALA TRANSPARANSI DARI SATU TOKEN WARNA */
 .swatch-100 {
     background-color: alpha(from var(--brand) / 100%);
 }
@@ -51,7 +60,7 @@
     background-color: alpha(from var(--brand) / 25%);
 }
 
-/* DESIGN SYSTEM ALERT &amp; BUTTON STATES FROM ONE VARIABLE */
+/* DESIGN SYSTEM ALERT &amp; BUTTON STATES DARI SATU VARIABEL */
 .alert-danger {
     color: alpha(from var(--danger) / 95%);
     border: 1px solid alpha(from var(--danger) / 40%);
@@ -60,19 +69,22 @@
 
 .btn-danger {
     background-color: alpha(from var(--danger) / 85%);
+
+    &amp;:hover {
+        background-color: alpha(from var(--danger) / 100%);
+    }
 }
 
-.btn-danger:hover {
-    background-color: alpha(from var(--danger) / 100%);
-}
-
-/* RELATIVE ALPHA CALCULATION */
+/* KALKULASI ALPHA RELATIF */
 .soft-shadow {
     box-shadow: 0 4px 12px alpha(from var(--brand) / calc(alpha * 0.5));
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;swatches&quot;&gt;
     &lt;div class=&quot;swatch swatch-100&quot;&gt;100%&lt;/div&gt;
     &lt;div class=&quot;swatch swatch-75&quot;&gt;75%&lt;/div&gt;
@@ -83,17 +95,17 @@
     Single &lt;code&gt;--danger&lt;/code&gt; variable drives text, border, and background opacity.
 &lt;/div&gt;
 &lt;button class=&quot;btn-danger action-btn&quot; type=&quot;button&quot;&gt;Hover me&lt;/button&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

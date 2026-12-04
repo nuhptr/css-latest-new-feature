@@ -1,32 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>text-wrap: balance — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>text-wrap: balance</h1>
-    <p class="desc">Automatically balance multi-line heading line lengths for cleaner typography.</p>
-    <div class="demo">
-        <div class="main-header-title-container">
-            <h2 class="main-header-title">Balanced multi-line headlines look noticeably cleaner without manual line breaks</h2>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>.main-header-title-container {
-    /* ... */
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>text-wrap: balance — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>text-wrap: balance</h1>
+      <p class="desc">
+         Automatically balance multi-line heading line lengths for cleaner typography.
+      </p>
+      <div class="demo">
+         <div class="main-header-title-container">
+            <h2 class="main-header-title">
+               Balanced multi-line headlines look noticeably cleaner without manual line breaks
+            </h2>
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: text-wrap: balance
+ * Fungsi: Menyeimbangkan panjang baris teks pada judul multi-baris secara otomatis agar baris terakhir tidak menyisakan satu kata gantung.
+ * Sintaks: text-wrap: balance;
+ */
+
+.main-header-title-container {
+    max-width: 600px;
+    margin-inline: auto;
 }
 
 .main-header-title {
     font-size: 5.5rem;
-    /* UPDATE HERE */
+    /* MENYEIMBANGKAN PANJANG SETIAP BARIS JUDUL */
     text-wrap: balance;
     line-height: 100px;
 
@@ -43,23 +57,26 @@
         font-size: 2.5rem;
     }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;main-header-title-container&quot;&gt;
     &lt;h2 class=&quot;main-header-title&quot;&gt;Balanced multi-line headlines look noticeably cleaner without manual line breaks&lt;/h2&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

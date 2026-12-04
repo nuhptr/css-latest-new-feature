@@ -1,84 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>symbols() — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>symbols()</h1>
-    <p class="desc">Custom list markers and footnote counters using cyclic, fixed, symbolic, alphabetic, and numeric systems.</p>
-    <div class="demo">
-        <div class="cols">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>symbols() — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>symbols()</h1>
+      <p class="desc">
+         Custom list markers and footnote counters using cyclic, fixed, symbolic, alphabetic, and
+         numeric systems.
+      </p>
+      <div class="demo">
+         <div class="cols">
             <div>
-                <strong>cyclic</strong>
-                <ul class="list-cyclic"><li>One</li><li>Two</li><li>Three</li><li>Four</li></ul>
+               <strong>cyclic</strong>
+               <ul class="list-cyclic">
+                  <li>One</li>
+                  <li>Two</li>
+                  <li>Three</li>
+                  <li>Four</li>
+               </ul>
             </div>
             <div>
-                <strong>fixed</strong>
-                <ol class="list-fixed"><li>Gold</li><li>Silver</li><li>Bronze</li><li>Fourth</li></ol>
+               <strong>fixed</strong>
+               <ol class="list-fixed">
+                  <li>Gold</li>
+                  <li>Silver</li>
+                  <li>Bronze</li>
+                  <li>Fourth</li>
+               </ol>
             </div>
             <div>
-                <strong>symbolic</strong>
-                <ol class="list-symbolic"><li>First</li><li>Second</li><li>Third</li><li>Fourth</li></ol>
+               <strong>symbolic</strong>
+               <ol class="list-symbolic">
+                  <li>First</li>
+                  <li>Second</li>
+                  <li>Third</li>
+                  <li>Fourth</li>
+               </ol>
             </div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* SYMBOLS() - CUSTOM LIST MARKERS &amp; COUNTER SYSTEMS */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: symbols() Counter Style Function
+ * Fungsi: Mengganti bullet atau nomor list bawaan dengan urutan simbol atau emoji kustom menggunakan algoritma cyclic, fixed, symbolic, alphabetic, atau numeric.
+ * Sintaks: list-style-type: symbols(cyclic &quot;🔴&quot; &quot;🟢&quot; &quot;🔵&quot;);
+ */
 
-/* CYCLIC - REPEATS SYMBOLS FOREVER */
+/* CYCLIC — MENGULANG SIMBOL TERUS-MENERUS */
 .list-cyclic {
     list-style-type: symbols(cyclic &quot;🔴&quot; &quot;🟢&quot; &quot;🔵&quot;);
 }
 
-/* FIXED - USES SYMBOLS ONCE, THEN FALLS BACK TO DECIMAL */
+/* FIXED — PAKAI SIMBOL SEKALI, SISANYA KEMBALI KE ANGKA */
 .list-fixed {
     list-style-type: symbols(fixed &quot;🥇&quot; &quot;🥈&quot; &quot;🥉&quot;);
 }
 
-/* SYMBOLIC - DOUBLES/STACKS SYMBOLS ON EACH PASS (*, †, **, ††) */
+/* SYMBOLIC — MENGGANDAKAN SIMBOL DI TIAP PUTARAN (*, †, **, ††) */
 .list-symbolic {
     list-style-type: symbols(symbolic &quot;*&quot; &quot;†&quot;);
 }
 
-/* ALPHABETIC - INTERLEAVES LETTERS (a, b, aa, ab, ba, bb) */
+/* ALPHABETIC — KOMBINASI HURUF (a, b, aa, ab, ba, bb) */
 .list-alphabetic {
     list-style-type: symbols(alphabetic &quot;a&quot; &quot;b&quot;);
 }
 
-/* NUMERIC - SKIPS LEADING FIRST SYMBOL LIKE BASE-N NUMBERS */
+/* NUMERIC — SEPERTI SISTEM BILANGAN (TIDAK MEMAKAI 0 SEBAGAI AWALAN) */
 .list-numeric {
     list-style-type: symbols(numeric &quot;0&quot; &quot;1&quot; &quot;2&quot;);
 }
 
-/* FOOTNOTES WITH CUSTOM COUNTER */
+/* CATATAN KAKI (FOOTNOTES) DENGAN CUSTOM COUNTER */
 .article {
     counter-reset: footnote;
-}
 
-.footnote-ref {
-    counter-increment: footnote;
-}
+    .footnote-ref {
+        counter-increment: footnote;
 
-.footnote-ref::after {
-    content: counter(footnote, symbols(symbolic &quot;*&quot; &quot;†&quot; &quot;‡&quot; &quot;§&quot;));
-    vertical-align: super;
-    font-size: 0.75em;
+        &amp;::after {
+            content: counter(footnote, symbols(symbolic &quot;*&quot; &quot;†&quot; &quot;‡&quot; &quot;§&quot;));
+            vertical-align: super;
+            font-size: 0.75em;
+        }
+    }
 }
 
 .footnotes {
     list-style-type: symbols(symbolic &quot;*&quot; &quot;†&quot; &quot;‡&quot; &quot;§&quot;);
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;cols&quot;&gt;
     &lt;div&gt;
         &lt;strong&gt;cyclic&lt;/strong&gt;
@@ -93,17 +121,17 @@
         &lt;ol class=&quot;list-symbolic&quot;&gt;&lt;li&gt;First&lt;/li&gt;&lt;li&gt;Second&lt;/li&gt;&lt;li&gt;Third&lt;/li&gt;&lt;li&gt;Fourth&lt;/li&gt;&lt;/ol&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

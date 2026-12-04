@@ -1,31 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>contrast-color() — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>contrast-color()</h1>
-    <p class="desc">Automatically picks accessible black or white text for any background color.</p>
-    <div class="demo">
-        <div class="row">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>contrast-color() — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>contrast-color()</h1>
+      <p class="desc">
+         Automatically picks accessible black or white text for any background color.
+      </p>
+      <div class="demo">
+         <div class="row">
             <span class="pill badge-yellow">Yellow Background</span>
             <span class="pill badge-purple">Purple Background</span>
-        </div>
-        <div class="picker-row">
-            <label>Pick any color: <input type="color" id="bgPicker" value="#1e3a8a" /></label>
+         </div>
+         <div class="picker-row">
+            <label>
+               Pick any color:
+               <input type="color" id="bgPicker" value="#1e3a8a" />
+            </label>
             <span class="user-label" id="userLabel">Dynamic Label</span>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* CONTRAST-COLOR() - AUTOMATIC ACCESSIBLE TEXT COLOR */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: contrast-color() Function
+ * Fungsi: Secara otomatis memilih warna teks hitam atau putih yang paling kontras dan aksesibel terhadap warna latar belakang tertentu, sangat cocok untuk warna dinamis pilihan user.
+ * Sintaks: color: contrast-color(&lt;color&gt;);
+ */
+
+/* CONTRAST-COLOR() - AUTOMATIC ACCESSIBLE TEXT COLOR */
 
 /* STATIC BACKGROUND COLORS */
 .badge-yellow {
@@ -47,9 +61,12 @@
     padding: 6px 12px;
     border-radius: 6px;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;row&quot;&gt;
     &lt;span class=&quot;pill badge-yellow&quot;&gt;Yellow Background&lt;/span&gt;
     &lt;span class=&quot;pill badge-purple&quot;&gt;Purple Background&lt;/span&gt;
@@ -58,20 +75,20 @@
     &lt;label&gt;Pick any color: &lt;input type=&quot;color&quot; id=&quot;bgPicker&quot; value=&quot;#1e3a8a&quot; /&gt;&lt;/label&gt;
     &lt;span class=&quot;user-label&quot; id=&quot;userLabel&quot;&gt;Dynamic Label&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-const picker = document.getElementById("bgPicker");
-        const label = document.getElementById("userLabel");
-        picker.addEventListener("input", () => label.style.setProperty("--bg", picker.value));
-        document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         const picker = document.getElementById("bgPicker")
+         const label = document.getElementById("userLabel")
+         picker.addEventListener("input", () => label.style.setProperty("--bg", picker.value))
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

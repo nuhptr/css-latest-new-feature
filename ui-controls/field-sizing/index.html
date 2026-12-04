@@ -1,24 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>field-sizing: content — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>field-sizing: content</h1>
-    <p class="desc">Auto-growing textarea that expands with its content using zero JavaScript.</p>
-    <div class="demo">
-        <textarea class="chat-input" placeholder="Type multiple lines — I grow automatically..."></textarea>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>.chat-input {
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>field-sizing: content — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>field-sizing: content</h1>
+      <p class="desc">Auto-growing textarea that expands with its content using zero JavaScript.</p>
+      <div class="demo">
+         <textarea
+            class="chat-input"
+            placeholder="Type multiple lines — I grow automatically..."></textarea>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: field-sizing: content
+ * Fungsi: Membuat &lt;textarea&gt; dan &lt;input&gt; otomatis melebar atau meninggi mengikuti isi teksnya tanpa perlu satu baris JavaScript pun.
+ * Sintaks: field-sizing: content;
+ */
+
+.chat-input {
     padding: 0.5rem calc(var(--icon-size) * 4 + var(--icon-offset) + 0.25rem);
     color: var(--foreground-color);
     line-height: var(--line-height);
@@ -27,21 +38,24 @@
     scrollbar-width: none;
     field-sizing: content;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;textarea class=&quot;chat-input&quot; placeholder=&quot;Type multiple lines — I grow automatically...&quot;&gt;&lt;/textarea&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

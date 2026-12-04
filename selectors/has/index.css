@@ -1,29 +1,35 @@
+/**
+ * Fitur: :has() Parent Selector
+ * Fungsi: Memilih dan menata elemen induk berdasarkan keberadaan atau status elemen di dalamnya (misalnya menampilkan status validasi form pada pembungkus input).
+ * Sintaks: .parent:has(.child:user-valid)
+ */
+
 @layer validation {
-    .input-group {
-        --icon-size: 1.75rem;
+   .input-group {
+      --icon-size: 1.75rem;
 
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        width: fit-content;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: fit-content;
 
-        &:has(.input:user-valid) {
-            --default-border-color: #27ae60;
-            --focus-color: #0f0;
+      &:has(.input:user-valid) {
+         --default-border-color: #27ae60;
+         --focus-color: #0f0;
 
-            &::after {
-                content: "✓";
-            }
-        }
+         &::after {
+            content: "✓";
+         }
+      }
 
-        &:has(.input:user-invalid) {
-            --default-border-color: #eb5757;
-            --focus-color: #f00;
+      &:has(.input:user-invalid) {
+         --default-border-color: #eb5757;
+         --focus-color: #f00;
 
-            &::after {
-                content: "✗";
-            }
-        }
-    }
+         &::after {
+            content: "✗";
+         }
+      }
+   }
 }

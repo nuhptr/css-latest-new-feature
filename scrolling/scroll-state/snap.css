@@ -1,13 +1,19 @@
-/* ENABLE SNAP ON EACH ITEM */
+/**
+ * Fitur: @container scroll-state (snapped)
+ * Fungsi: Mendeteksi kapan sebuah elemen sedang berada dalam kondisi snapped di container scroll-snap agar tampilannya bisa diubah langsung via CSS.
+ * Sintaks: container-type: scroll-state; @container scroll-state(snapped: x) { ... }
+ */
+
+/* AKTIFKAN SCROLL-STATE CONTAINER PADA SETIAP ITEM SNAP */
 .snap-item {
-    container-type: scroll-snap;
-    container-name: snap-item;
+   container-type: scroll-state;
+   container-name: snap-item;
 }
 
-/* SNAPEPD: -- WHEN SNAPPED TO SCROLL-SNAP */
-@container snap-item (snapped: x) {
-    .item-inner {
-        opacity: 1;
-        transform: scale(1);
-    }
+/* SNAPPED — AKTIF SAAT ITEM SEDANG TERKUNCI (SNAP) DI SUMBU X */
+@container snap-item scroll-state(snapped: x) {
+   .item-inner {
+      opacity: 1;
+      transform: scale(1);
+   }
 }

@@ -1,11 +1,19 @@
-.box {
-    width: 100%;
-    height: 100%;
-    margin: 20px;
+/**
+ * Fitur: stretch Sizing Keyword
+ * Fungsi: Membuat elemen memenuhi ruang container yang tersedia sambil tetap memperhitungkan margin miliknya sendiri, mencegah overflow seperti saat memakai width: 100% + margin.
+ * Sintaks: width: stretch; height: stretch;
+ */
+
+/* CARA LAMA — width: 100% + margin BISA MENYEBABKAN OVERFLOW KELUAR CONTAINER */
+.box-old {
+   width: 100%;
+   height: 100%;
+   margin: 20px;
 }
 
+/* CARA BARU — stretch OTOMATIS MENGHITUNG RUANG SISA TERMASUK MARGIN */
 .box {
-    width: stretch;
-    height: stretch;
-    margin: 20px;
+   width: stretch;
+   height: stretch;
+   margin: 20px;
 }

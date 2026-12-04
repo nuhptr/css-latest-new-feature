@@ -1,0 +1,21 @@
+@import "../../demo.css";
+
+.carousel {
+   display: flex;
+   gap: 1rem;
+   overflow-x: auto;
+   scroll-snap-type: x mandatory;
+   padding-bottom: 1rem;
+
+   .item {
+      flex: 0 0 80%;
+      height: 160px;
+      scroll-snap-align: center;
+      background: linear-gradient(135deg, #1f6feb, #8957e5);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+   }
+}

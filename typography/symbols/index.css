@@ -1,45 +1,49 @@
-/* SYMBOLS() - CUSTOM LIST MARKERS & COUNTER SYSTEMS */
+/**
+ * Fitur: symbols() Counter Style Function
+ * Fungsi: Mengganti bullet atau nomor list bawaan dengan urutan simbol atau emoji kustom menggunakan algoritma cyclic, fixed, symbolic, alphabetic, atau numeric.
+ * Sintaks: list-style-type: symbols(cyclic "🔴" "🟢" "🔵");
+ */
 
-/* CYCLIC - REPEATS SYMBOLS FOREVER */
+/* CYCLIC — MENGULANG SIMBOL TERUS-MENERUS */
 .list-cyclic {
-    list-style-type: symbols(cyclic "🔴" "🟢" "🔵");
+   list-style-type: symbols(cyclic "🔴" "🟢" "🔵");
 }
 
-/* FIXED - USES SYMBOLS ONCE, THEN FALLS BACK TO DECIMAL */
+/* FIXED — PAKAI SIMBOL SEKALI, SISANYA KEMBALI KE ANGKA */
 .list-fixed {
-    list-style-type: symbols(fixed "🥇" "🥈" "🥉");
+   list-style-type: symbols(fixed "🥇" "🥈" "🥉");
 }
 
-/* SYMBOLIC - DOUBLES/STACKS SYMBOLS ON EACH PASS (*, †, **, ††) */
+/* SYMBOLIC — MENGGANDAKAN SIMBOL DI TIAP PUTARAN (*, †, **, ††) */
 .list-symbolic {
-    list-style-type: symbols(symbolic "*" "†");
+   list-style-type: symbols(symbolic "*" "†");
 }
 
-/* ALPHABETIC - INTERLEAVES LETTERS (a, b, aa, ab, ba, bb) */
+/* ALPHABETIC — KOMBINASI HURUF (a, b, aa, ab, ba, bb) */
 .list-alphabetic {
-    list-style-type: symbols(alphabetic "a" "b");
+   list-style-type: symbols(alphabetic "a" "b");
 }
 
-/* NUMERIC - SKIPS LEADING FIRST SYMBOL LIKE BASE-N NUMBERS */
+/* NUMERIC — SEPERTI SISTEM BILANGAN (TIDAK MEMAKAI 0 SEBAGAI AWALAN) */
 .list-numeric {
-    list-style-type: symbols(numeric "0" "1" "2");
+   list-style-type: symbols(numeric "0" "1" "2");
 }
 
-/* FOOTNOTES WITH CUSTOM COUNTER */
+/* CATATAN KAKI (FOOTNOTES) DENGAN CUSTOM COUNTER */
 .article {
-    counter-reset: footnote;
-}
+   counter-reset: footnote;
 
-.footnote-ref {
-    counter-increment: footnote;
-}
+   .footnote-ref {
+      counter-increment: footnote;
 
-.footnote-ref::after {
-    content: counter(footnote, symbols(symbolic "*" "†" "‡" "§"));
-    vertical-align: super;
-    font-size: 0.75em;
+      &::after {
+         content: counter(footnote, symbols(symbolic "*" "†" "‡" "§"));
+         vertical-align: super;
+         font-size: 0.75em;
+      }
+   }
 }
 
 .footnotes {
-    list-style-type: symbols(symbolic "*" "†" "‡" "§");
+   list-style-type: symbols(symbolic "*" "†" "‡" "§");
 }

@@ -1,78 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Custom Select (appearance: base-select) — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./base-select.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>Custom Select (appearance: base-select)</h1>
-    <p class="desc">Style native &lt;select&gt; dropdowns and ::picker(select) without custom JS widgets.</p>
-    <div class="demo">
-        <label class="select-label" for="framework">Choose a tool:</label>
-        <select id="framework" class="styled-select">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Custom Select (appearance: base-select) — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./base-select.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>Custom Select (appearance: base-select)</h1>
+      <p class="desc">
+         Style native &lt;select&gt; dropdowns and ::picker(select) without custom JS widgets.
+      </p>
+      <div class="demo">
+         <label class="select-label" for="framework">Choose a tool:</label>
+         <select id="framework" class="styled-select">
             <option value="css">Pure CSS</option>
             <option value="astro">Astro</option>
             <option value="vite">Vite</option>
-        </select>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — base-select.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>select {
+         </select>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — base-select.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: Customizable Select (appearance: base-select)
+ * Fungsi: Membuka kustomisasi CSS penuh untuk dropdown &lt;select&gt; bawaan, popover ::picker(select), ikon panah, dan tanda centang opsi tanpa widget JavaScript.
+ * Sintaks: select { appearance: base-select; } select::picker(select) { ... }
+ */
+
+select {
     appearance: base-select;
-}
 
-select::picker(select) {
-    background: #161b22;
-    border: 2px solid #58a6ff;
-    border-radius: 0 0 10px 10px;
-}
+    &amp;::picker(select) {
+        appearance: base-select;
+        background: #161b22;
+        border: 2px solid #58a6ff;
+        border-radius: 0 0 10px 10px;
+    }
 
-/* INPUT PICKER CHANGE ROTATION */
-select::picker-icon {
-    content: url(&quot;chevron.svg&quot;);
-}
-select:open::picker-icon {
-    transform: rotate(180deg);
-}
+    /* PUTAR IKON PANAH SAAT DROPDOWN TERBUKA */
+    &amp;::picker-icon {
+        content: &quot;▾&quot;;
+        transition: transform 150ms ease;
+    }
 
-select:open {
-    border-color: #58a6ff;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-}
+    &amp;:open {
+        border-color: #58a6ff;
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
 
-option:checked {
-    background: rgba(88, 166, 255, 0.15);
-}
-option::checkmark {
-    content: url(&quot;check.svg&quot;);
+        &amp;::picker-icon {
+            transform: rotate(180deg);
+        }
+    }
+
+    option {
+        &amp;:checked {
+            background: rgba(88, 166, 255, 0.15);
+        }
+
+        &amp;::checkmark {
+            content: &quot;✓&quot;;
+        }
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;label class=&quot;select-label&quot; for=&quot;framework&quot;&gt;Choose a tool:&lt;/label&gt;
 &lt;select id=&quot;framework&quot; class=&quot;styled-select&quot;&gt;
     &lt;option value=&quot;css&quot;&gt;Pure CSS&lt;/option&gt;
     &lt;option value=&quot;astro&quot;&gt;Astro&lt;/option&gt;
     &lt;option value=&quot;vite&quot;&gt;Vite&lt;/option&gt;
 &lt;/select&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

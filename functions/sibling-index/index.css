@@ -1,34 +1,42 @@
-/* RETURN POSITION AMONG SIBLINGS (1-INDEXED) & TOTAL SIBLING COUNT */
-/* sibling-index() -> 1, 2, 3, 4, 5 */
-/* sibling-count() -> 5 */
+/**
+ * Fitur: sibling-index() & sibling-count()
+ * Fungsi: Mengambil urutan elemen (mulai dari 1) dan total jumlah sibling-nya untuk animasi bertahap (staggered), gradasi warna dinamis, dan urutan z-index terbalik.
+ * Sintaks: calc((sibling-index() - 1) * 60ms) / sibling-count()
+ */
 
-/* DYNAMIC WIDTH BASED ON POSITION */
+/* LEBAR DINAMIS BERDASARKAN POSISI SIBLING */
 .dynamic {
-    width: calc(sibling-index() * 50px);
+   width: calc(sibling-index() * 50px);
 }
 
-/* STAGGERED ANIMATION DELAY */
+/* DELAY ANIMASI BERTAHAP (STAGGERED) */
 .animation {
-    animation: pop-in 0.4s ease both;
-    animation-delay: calc(sibling-index() * 100ms);
+   animation: pop-in 0.4s ease both;
+   animation-delay: calc(sibling-index() * 100ms);
 }
 
-/* RAINBOW HUE DISTRIBUTION ACROSS ALL SIBLINGS */
-.bars > div {
-    height: calc(sibling-index() * 40px);
-    background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
+/* DISTRIBUSI WARNA PELANGI OTOMATIS SESUAI JUMLAH SIBLING */
+.bars {
+   > div {
+      height: calc(sibling-index() * 40px);
+      background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
+   }
 }
 
-/* STAGGERED MENU OPEN & REVERSE CLOSE TRANSITIONS */
-.menu.open > .menu-item {
-    transition-delay: calc((sibling-index() - 1) * 60ms);
+/* TRANSISI MENU BUKA & TUTUP TERBALIK */
+.menu {
+   &.open > .menu-item {
+      transition-delay: calc((sibling-index() - 1) * 60ms);
+   }
+
+   &:not(.open) > .menu-item {
+      transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
+   }
 }
 
-.menu:not(.open) > .menu-item {
-    transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
-}
-
-/* REVERSE-STACKED OVERLAPPING AVATARS (LEFTMOST ON TOP) */
-.avatar-stack > .avatar {
-    z-index: calc(sibling-count() - sibling-index());
+/* TUMPUKAN AVATAR TERBALIK (PALING KIRI DI ATAS) */
+.avatar-stack {
+   > .avatar {
+      z-index: calc(sibling-count() - sibling-index());
+   }
 }

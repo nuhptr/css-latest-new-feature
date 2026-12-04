@@ -1,60 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Video Pseudo-Classes — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>Video Pseudo-Classes</h1>
-    <p class="desc">Style video playback states (:playing, :paused, :muted, :seeking, :buffering) purely in CSS.</p>
-    <div class="demo">
-        <div class="player-shell">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Video Pseudo-Classes — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>Video Pseudo-Classes</h1>
+      <p class="desc">
+         Style video playback states (:playing, :paused, :muted, :seeking, :buffering) purely in
+         CSS.
+      </p>
+      <div class="demo">
+         <div class="player-shell">
             <video controls muted>
-                <source src="" type="video/mp4" />
-                Your browser supports video pseudo-classes on playable media elements.
+               <source src="" type="video/mp4" />
+               Your browser supports video pseudo-classes on playable media elements.
             </video>
-            <p class="hint">Toggle play, pause, or mute to trigger <code>:playing</code>, <code>:paused</code>, and <code>:muted</code>.</p>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* VIDEO PSEUDO-CLASSES - STYLE MEDIA PLAYBACK STATES WITHOUT JAVASCRIPT */
+            <p class="hint">
+               Toggle play, pause, or mute to trigger
+               <code>:playing</code>
+               ,
+               <code>:paused</code>
+               , and
+               <code>:muted</code>
+               .
+            </p>
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: Media / Video Pseudo-Classes
+ * Fungsi: Menata elemen &lt;video&gt; maupun layout sekitarnya (dengan :has()) secara langsung berdasarkan status pemutaran media tanpa event listener JavaScript.
+ * Sintaks: :playing, :paused, :seeking, :buffering, :muted
+ */
 
-video:playing {
-    outline: 2px solid #22c55e;
+video {
+    &amp;:playing {
+        outline: 2px solid #22c55e;
+    }
+
+    &amp;:paused {
+        filter: brightness(0.75);
+    }
+
+    &amp;:seeking {
+        opacity: 0.85;
+    }
+
+    &amp;:buffering {
+        cursor: progress;
+        filter: blur(2px);
+    }
+
+    &amp;:muted {
+        border: 2px solid #f59e0b;
+    }
 }
 
-video:paused {
-    filter: brightness(0.75);
-}
-
-video:seeking {
-    opacity: 0.85;
-}
-
-video:buffering {
-    cursor: progress;
-    filter: blur(2px);
-}
-
-video:muted {
-    border: 2px solid #f59e0b;
-}
-
-/* DIM SURROUNDING PAGE LAYOUT WHEN VIDEO IS PLAYING */
-.player-shell:has(video:playing) {
-    background-color: #09090b;
-    color: #a1a1aa;
+/* REDUPKAN LAYOUT SEKITAR SAAT VIDEO SEDANG DIPUTAR */
+.player-shell {
+    &amp;:has(video:playing) {
+        background-color: #09090b;
+        color: #a1a1aa;
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;player-shell&quot;&gt;
     &lt;video controls muted&gt;
         &lt;source src=&quot;&quot; type=&quot;video/mp4&quot; /&gt;
@@ -62,17 +87,17 @@ video:muted {
     &lt;/video&gt;
     &lt;p class=&quot;hint&quot;&gt;Toggle play, pause, or mute to trigger &lt;code&gt;:playing&lt;/code&gt;, &lt;code&gt;:paused&lt;/code&gt;, and &lt;code&gt;:muted&lt;/code&gt;.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

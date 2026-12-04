@@ -1,22 +1,28 @@
+/**
+ * Fitur: contrast-color() Function
+ * Fungsi: Secara otomatis memilih warna teks hitam atau putih yang paling kontras dan aksesibel terhadap warna latar belakang tertentu, sangat cocok untuk warna dinamis pilihan user.
+ * Sintaks: color: contrast-color(<color>);
+ */
+
 /* CONTRAST-COLOR() - AUTOMATIC ACCESSIBLE TEXT COLOR */
 
 /* STATIC BACKGROUND COLORS */
 .badge-yellow {
-    background-color: #facc15;
-    color: contrast-color(#facc15);
+   background-color: #facc15;
+   color: contrast-color(#facc15);
 }
 
 .badge-purple {
-    background-color: #6b21a8;
-    color: contrast-color(#6b21a8);
+   background-color: #6b21a8;
+   color: contrast-color(#6b21a8);
 }
 
 /* DYNAMIC USER-PICKED COLOR LABEL */
 .user-label {
-    --bg: #1e3a8a;
+   --bg: #1e3a8a;
 
-    background-color: var(--bg);
-    color: contrast-color(var(--bg));
-    padding: 6px 12px;
-    border-radius: 6px;
+   background-color: var(--bg);
+   color: contrast-color(var(--bg));
+   padding: 6px 12px;
+   border-radius: 6px;
 }

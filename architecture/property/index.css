@@ -1,12 +1,27 @@
-/* @property */
+/**
+ * Fitur: @property (Typed Custom Properties)
+ * Fungsi: Mendaftarkan CSS custom property dengan tipe data (syntax), aturan inheritance, dan nilai awal sehingga variabel CSS bisa dianimasikan atau ditransisikan dengan mulus.
+ * Sintaks: @property --name { syntax: "<color>"; inherits: false; initial-value: red; }
+ */
 
+/* DAFTARKAN VARIABEL BERTIPE <color> AGAR BISA DITRANSISIKAN SECARA HALUS */
 @property --custom {
-    syntax: "<color>";
-    inherits: false;
-    initial-value: red;
+   syntax: "<color>";
+   inherits: false;
+   initial-value: #58a6ff;
 }
 
+/* KARENA inherits: false, ELEMEN ANAK AKAN MEMAKAI initial-value (#58a6ff) KECUALI DI-SET ULANG */
 body {
-    --custom: green;
-    color: var(--custom);
+   --custom: #22c55e;
+}
+
+.prop-text {
+   --custom: #58a6ff;
+   color: var(--custom);
+   transition: --custom 300ms ease;
+
+   &:hover {
+      --custom: #f59e0b;
+   }
 }
