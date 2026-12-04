@@ -1,68 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sibling-index() &amp; sibling-count() — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>sibling-index() &amp; sibling-count()</h1>
-    <p class="desc">Dynamic bar heights, rainbow hues, and reverse-stacked avatars using sibling math.</p>
-    <div class="demo">
-        <div class="bars">
-            <div></div><div></div><div></div><div></div><div></div><div></div>
-        </div>
-        <div class="avatar-stack">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>sibling-index() &amp; sibling-count() — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>sibling-index() &amp; sibling-count()</h1>
+      <p class="desc">
+         Dynamic bar heights, rainbow hues, and reverse-stacked avatars using sibling math.
+      </p>
+      <div class="demo">
+         <div class="bars">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+         </div>
+         <div class="avatar-stack">
             <div class="avatar">A</div>
             <div class="avatar">B</div>
             <div class="avatar">C</div>
             <div class="avatar">D</div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* RETURN POSITION AMONG SIBLINGS (1-INDEXED) &amp; TOTAL SIBLING COUNT */
-/* sibling-index() -&gt; 1, 2, 3, 4, 5 */
-/* sibling-count() -&gt; 5 */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: sibling-index() &amp; sibling-count()
+ * Fungsi: Mengambil urutan elemen (mulai dari 1) dan total jumlah sibling-nya untuk animasi bertahap (staggered), gradasi warna dinamis, dan urutan z-index terbalik.
+ * Sintaks: calc((sibling-index() - 1) * 60ms) / sibling-count()
+ */
 
-/* DYNAMIC WIDTH BASED ON POSITION */
+/* LEBAR DINAMIS BERDASARKAN POSISI SIBLING */
 .dynamic {
     width: calc(sibling-index() * 50px);
 }
 
-/* STAGGERED ANIMATION DELAY */
+/* DELAY ANIMASI BERTAHAP (STAGGERED) */
 .animation {
     animation: pop-in 0.4s ease both;
     animation-delay: calc(sibling-index() * 100ms);
 }
 
-/* RAINBOW HUE DISTRIBUTION ACROSS ALL SIBLINGS */
-.bars &gt; div {
-    height: calc(sibling-index() * 40px);
-    background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
+/* DISTRIBUSI WARNA PELANGI OTOMATIS SESUAI JUMLAH SIBLING */
+.bars {
+    &gt; div {
+        height: calc(sibling-index() * 40px);
+        background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
+    }
 }
 
-/* STAGGERED MENU OPEN &amp; REVERSE CLOSE TRANSITIONS */
-.menu.open &gt; .menu-item {
-    transition-delay: calc((sibling-index() - 1) * 60ms);
+/* TRANSISI MENU BUKA &amp; TUTUP TERBALIK */
+.menu {
+    &amp;.open &gt; .menu-item {
+        transition-delay: calc((sibling-index() - 1) * 60ms);
+    }
+
+    &amp;:not(.open) &gt; .menu-item {
+        transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
+    }
 }
 
-.menu:not(.open) &gt; .menu-item {
-    transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
-}
-
-/* REVERSE-STACKED OVERLAPPING AVATARS (LEFTMOST ON TOP) */
-.avatar-stack &gt; .avatar {
-    z-index: calc(sibling-count() - sibling-index());
+/* TUMPUKAN AVATAR TERBALIK (PALING KIRI DI ATAS) */
+.avatar-stack {
+    &gt; .avatar {
+        z-index: calc(sibling-count() - sibling-index());
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;bars&quot;&gt;
     &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -72,17 +93,17 @@
     &lt;div class=&quot;avatar&quot;&gt;C&lt;/div&gt;
     &lt;div class=&quot;avatar&quot;&gt;D&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

@@ -1,0 +1,21 @@
+@import "../../demo.css";
+
+.sample {
+   font-size: 2rem;
+   font-weight: 700;
+   background: #21262d;
+   border-block: 1px solid #58a6ff;
+   margin: 1rem 0;
+
+   &.sample-normal {
+      text-box: normal;
+   }
+
+   &.sample-cap {
+      text-box: trim-both cap alphabetic;
+   }
+
+   &.sample-ex {
+      text-box: trim-both ex alphabetic;
+   }
+}

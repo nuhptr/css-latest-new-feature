@@ -1,68 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>text-box — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>text-box</h1>
-    <p class="desc">Trim vertical half-leading above and below text to optically align headings and buttons.</p>
-    <div class="demo">
-        <p class="sample sample-normal">text-box: normal (default leading)</p>
-        <p class="sample sample-cap">text-box: trim-both cap alphabetic</p>
-        <p class="sample sample-ex">text-box: trim-both ex alphabetic</p>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* TRIM NORMAL */
-.text {
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>text-box — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>text-box</h1>
+      <p class="desc">
+         Trim vertical half-leading above and below text to optically align headings and buttons.
+      </p>
+      <div class="demo">
+         <p class="sample sample-normal">text-box: normal (default leading)</p>
+         <p class="sample sample-cap">text-box: trim-both cap alphabetic</p>
+         <p class="sample sample-ex">text-box: trim-both ex alphabetic</p>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: text-box (text-box-trim &amp; text-box-edge)
+ * Fungsi: Memangkas ruang vertikal kosong (half-leading) di atas dan bawah teks agar perataan judul, badge, dan tombol terlihat presisi secara optik.
+ * Sintaks: text-box: trim-both cap alphabetic;
+ */
+
+/* DEFAULT — TIDAK MEMANGKAS RUANG ATAS/BAWAH */
+.text-normal {
     text-box: normal;
 }
 
-/* TRIM START */
-.text {
+/* TRIM-START — HANYA MEMANGKAS BAGIAN ATAS SAMPAI TINGGI HURUF KAPITAL (CAP) */
+.text-trim-start {
     text-box: trim-start cap text;
 }
 
-/* TRIM CAP: TRIMS TOP TO CAPITAL LETTER HEIGHT */
-/* TRIM BOTH: TOP TO CAPITAL LETTER HEIGHT */
-/* TEXT: DEFAULT, KEEPS HALF-LEADING ABOVE */
-/* EX: TRIMS TOP TO LOWERCASE X HEIGHT */
-.text {
-    text-box: trim-both cap text;
+/* TRIM-BOTH CAP — PANGKAS ATAS (HURUF KAPITAL) &amp; BAWAH (BASELINE ALPHABETIC) */
+.text-cap-alphabetic {
+    text-box: trim-both cap alphabetic;
 }
-.text {
-    text-box: trim-both text text;
-}
-.text {
-    text-box: trim-both ex text;
-}
-.text {
-    text-box: trim-both cap alphabethic;
+
+/* TRIM-BOTH EX — PANGKAS ATAS SAMPAI TINGGI HURUF KECIL &#x27;x&#x27; */
+.text-ex-alphabetic {
+    text-box: trim-both ex alphabetic;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;p class=&quot;sample sample-normal&quot;&gt;text-box: normal (default leading)&lt;/p&gt;
 &lt;p class=&quot;sample sample-cap&quot;&gt;text-box: trim-both cap alphabetic&lt;/p&gt;
 &lt;p class=&quot;sample sample-ex&quot;&gt;text-box: trim-both ex alphabetic&lt;/p&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

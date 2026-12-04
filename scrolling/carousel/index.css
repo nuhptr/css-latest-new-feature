@@ -1,41 +1,47 @@
-/* CONTAINER */
+/**
+ * Fitur: CSS Carousel Pseudo-Elements
+ * Fungsi: Membuat indikator titik navigasi (::scroll-marker) dan tombol geser kiri/kanan (::scroll-button) untuk carousel murni dengan CSS tanpa JavaScript.
+ * Sintaks: scroll-marker-group, ::scroll-marker, ::scroll-button(left | right)
+ */
+
 .carousel {
-    scroll-marker-group: after;
-}
+   scroll-marker-group: after;
 
-/* CREATE MARKERS */
-.item::scroll-marker {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
+   /* GRUP INDIKATOR TITIK */
+   &::scroll-marker-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+   }
 
-/* ACTIVE MARKER */
-::scroll-marker:target-current {
-    background: #58a6ff;
-}
+   /* TOMBOL GESER KIRI & KANAN */
+   &::scroll-button(*) {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+   }
 
-/* MARKER GROUP STYLING */
-.carousel::scroll-marker-group {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-}
+   &::scroll-button(left) {
+      content: "<-";
+   }
 
-/* CREATE SCROLL BUTTONS */
-::scroll-button(left) {
-    content: "<-";
-}
-::scroll-button(right) {
-    content: "->";
-}
+   &::scroll-button(right) {
+      content: "->";
+   }
 
-/* SCROLL BUTTON STYLING */
-::scroll-button {
-    background: #21262d;
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    width: 36px;
-    height: 36px;
+   /* TITIK MARKER PER SLIDE */
+   .item {
+      &::scroll-marker {
+         content: "";
+         width: 10px;
+         height: 10px;
+         border-radius: 50%;
+      }
+
+      &::scroll-marker:target-current {
+         background: #58a6ff;
+      }
+   }
 }

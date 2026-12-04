@@ -1,17 +1,23 @@
+/**
+ * Fitur: Relative Color Syntax
+ * Fungsi: Membuat variasi warna lebih terang, gelap, atau transparan (untuk border, hover, dan shadow) langsung dari satu variabel warna dasar di CSS.
+ * Sintaks: oklch(from var(--bg-color) calc(l - 0.15) c h)
+ */
+
 .btn {
-    --bg-color: oklch(92% 0 0);
+   --bg-color: oklch(92% 0 0);
 
-    background: var(--bg-color);
-    /* UPDATE ON VAR */
-    border: 1px solid oklch(from var(--bg-color) calc(l - 0.15) c h);
-    outline: none;
-    cursor: pointer;
-    padding: 0.5em 1em;
-    border-radius: 0.3em;
+   background: var(--bg-color);
+   /* UPDATE ON VAR */
+   border: 1px solid oklch(from var(--bg-color) calc(l - 0.15) c h);
+   outline: none;
+   cursor: pointer;
+   padding: 0.5em 1em;
+   border-radius: 0.3em;
 
-    &:hover,
-    &:focus-visible {
-        background-color: oklch(from var(--bg-color) calc(l - 0.075) c h);
-        box-shadow: 0 0 5px 0 oklch(from var(--bg-color) calc(l - 0.15) c h);
-    }
+   &:hover,
+   &:focus-visible {
+      background-color: oklch(from var(--bg-color) calc(l - 0.075) c h);
+      box-shadow: 0 0 5px 0 oklch(from var(--bg-color) calc(l - 0.15) c h);
+   }
 }

@@ -1,15 +1,21 @@
+/**
+ * Fitur: @function (CSS Custom Functions)
+ * Fungsi: Membuat fungsi CSS kustom dengan parameter yang bisa dipakai ulang dan mendukung logika kondisional seperti @container atau @media di dalamnya.
+ * Sintaks: @function --name(--arg1, --arg2) { result: ...; }
+ */
+
 /* RESPONSIVE VALUE FUNCTION */
 @function --narrow-wide(--narrow, --wide) {
-    result: var(--wide);
-    @container (width < 300px) {
-        result: var(--narrow);
-    }
+   result: var(--wide);
+   @container (width < 300px) {
+      result: var(--narrow);
+   }
 }
 
 /* USAGE */
 .container {
-    flex-direction: --narrow-wide(column, row);
+   flex-direction: --narrow-wide(column, row);
 }
 h2 {
-    font-size: --narrow-wide(1rem, 0.7rem);
+   font-size: --narrow-wide(1rem, 0.7rem);
 }

@@ -1,23 +1,66 @@
+/**
+ * Fitur: @layer (CSS Cascade Layers)
+ * Fungsi: Mengatur urutan prioritas cascade CSS secara eksplisit berdasarkan layer, bukan sekadar specificity selector. Layer yang dideklarasikan lebih akhir akan menimpa layer sebelumnya.
+ * Sintaks: @layer reset, theme, defaults, layouts, components, utils;
+ */
+
+/* 1. TENTUKAN URUTAN PRIORITAS LAYER (KIRI = PALING RENDAH, KANAN = PALING TINGGI) */
 @layer reset, theme, defaults, layouts, components, utils;
 
-@import url("./theme.css");
-@import url("./servers-sidebar.css");
-@import url("./channels-sidebar.css");
-@import url("./chat.css");
-@import url("./chat-sidebar.css");
-
+/* 2. RESET — PRIORITAS PALING RENDAH (BERSIHKAN DEFAULT BROWSER) */
 @layer reset {
-    /* ... */
+   .layer-box * {
+      box-sizing: border-box;
+      margin: 0;
+   }
 }
 
+/* 3. THEME — TOKEN WARNA & VARIABEL TEMA GLOBAL */
+@layer theme {
+   :root {
+      --layer-surface: #21262d;
+      --layer-accent: #238636;
+      --layer-muted: #8b949e;
+   }
+}
+
+/* 4. DEFAULTS — GAYA DASAR ELEMEN SEBELUM DITIMPA KOMPONEN */
 @layer defaults {
-    /* ... */
+   .layer-box p {
+      color: #e6edf3;
+      margin-bottom: 0.75rem;
+   }
 }
 
+/* 5. LAYOUTS — ATURAN STRUKTUR & JARAK ANTAR ELEMEN */
 @layer layouts {
-    /* ... */
+   .layer-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+   }
 }
 
+/* 6. COMPONENTS — GAYA KOMPONEN (SPECIFICITY TINGGI: 2 CLASS) */
+@layer components {
+   .layer-box .layer-btn {
+      background: #6e7681;
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+   }
+}
+
+/* 7. UTILS — PRIORITAS TERTINGGI! */
+/* MESKIPUN HANYA 1 CLASS (.is-primary), TETAP MENANG MENIMPA .layer-box .layer-btn TANPA !important */
 @layer utils {
-    /* ... */
+   .is-primary {
+      background: var(--layer-accent);
+   }
+
+   .is-muted {
+      color: var(--layer-muted);
+   }
 }

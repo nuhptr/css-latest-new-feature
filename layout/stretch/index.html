@@ -1,53 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>stretch — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>stretch</h1>
-    <p class="desc">Fill available container space while respecting the element&#x27;s own margins.</p>
-    <div class="demo">
-        <div class="outer">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>stretch — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>stretch</h1>
+      <p class="desc">
+         Fill available container space while respecting the element&#x27;s own margins.
+      </p>
+      <div class="demo">
+         <div class="outer">
             <div class="box">width: stretch; height: stretch; margin: 20px;</div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>.box {
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: stretch Sizing Keyword
+ * Fungsi: Membuat elemen memenuhi ruang container yang tersedia sambil tetap memperhitungkan margin miliknya sendiri, mencegah overflow seperti saat memakai width: 100% + margin.
+ * Sintaks: width: stretch; height: stretch;
+ */
+
+/* CARA LAMA — width: 100% + margin BISA MENYEBABKAN OVERFLOW KELUAR CONTAINER */
+.box-old {
     width: 100%;
     height: 100%;
     margin: 20px;
 }
 
+/* CARA BARU — stretch OTOMATIS MENGHITUNG RUANG SISA TERMASUK MARGIN */
 .box {
     width: stretch;
     height: stretch;
     margin: 20px;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;outer&quot;&gt;
     &lt;div class=&quot;box&quot;&gt;width: stretch; height: stretch; margin: 20px;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

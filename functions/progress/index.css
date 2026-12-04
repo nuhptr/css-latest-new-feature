@@ -1,43 +1,47 @@
-/* PROGRESS() - NORMALIZE A VALUE INTO A CLAMPED 0 TO 1 RATIO */
+/**
+ * Fitur: progress() Math Function
+ * Fungsi: Mengonversi sebuah nilai di antara batas minimum dan maksimum menjadi rasio 0 sampai 1 untuk progress bar, threshold kondisi tanpa JS, dan ukuran responsif yang mulus.
+ * Sintaks: progress(<value>, <min>, <max>)
+ */
 
-/* PROGRESS BAR WIDTH & DYNAMIC HUE */
+/* PROGRESS BAR WIDTH & HUE DINAMIS */
 .progress-bar {
-    --value: 65;
-    --ratio: progress(var(--value), 0, 100);
+   --value: 65;
+   --ratio: progress(var(--value), 0, 100);
 
-    width: calc(var(--ratio) * 100%);
-    background-color: hsl(calc(var(--ratio) * 120) 75% 45%);
+   width: calc(var(--ratio) * 100%);
+   background-color: hsl(calc(var(--ratio) * 120) 75% 45%);
 }
 
-/* CSS-ONLY CONDITIONAL THRESHOLD (FREE SHIPPING AT $75) */
+/* THRESHOLD KONDISI TANPA JS (GRATIS ONGKIR DI $75) */
 .shipping-tracker {
-    --cart-total: 50;
-    --shipping-progress: progress(var(--cart-total), 0, 75);
-    --unlocked: round(down, var(--shipping-progress));
+   --cart-total: 50;
+   --shipping-progress: progress(var(--cart-total), 0, 75);
+   --unlocked: round(down, var(--shipping-progress));
+
+   .remaining-msg {
+      opacity: calc(1 - var(--unlocked));
+   }
+
+   .unlocked-msg {
+      opacity: var(--unlocked);
+   }
 }
 
-.shipping-tracker .remaining-msg {
-    opacity: calc(1 - var(--unlocked));
-}
-
-.shipping-tracker .unlocked-msg {
-    opacity: var(--unlocked);
-}
-
-/* FLUID CONTAINER-DRIVEN SIZING WITHOUT BREAKPOINTS */
+/* UKURAN RESPONSIF MULUS BERBASIS CONTAINER TANPA BREAKPOINT */
 .card-wrapper {
-    container-type: inline-size;
-}
+   container-type: inline-size;
 
-.card {
-    --scale: progress(100cqi, 260px, 640px);
+   .card {
+      --scale: progress(100cqi, 260px, 640px);
 
-    gap: calc(8px + var(--scale) * 16px);
-    padding: calc(12px + var(--scale) * 20px);
-    font-size: calc(0.875rem + var(--scale) * 0.375rem);
-}
+      gap: calc(8px + var(--scale) * 16px);
+      padding: calc(12px + var(--scale) * 20px);
+      font-size: calc(0.875rem + var(--scale) * 0.375rem);
 
-.card .avatar {
-    width: calc(40px + var(--scale) * 40px);
-    border-radius: calc(50% - var(--scale) * 35%);
+      .avatar {
+         width: calc(40px + var(--scale) * 40px);
+         border-radius: calc(50% - var(--scale) * 35%);
+      }
+   }
 }

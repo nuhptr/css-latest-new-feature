@@ -1,27 +1,33 @@
+/**
+ * Fitur: text-overflow (String Kustom & Dua Nilai)
+ * Fungsi: Memotong teks yang meluber dengan string kustom apa pun selain ellipsis, serta mendukung dua nilai (<start> <end>) untuk penanda overflow di kedua sisi saat scroll.
+ * Sintaks: text-overflow: " [more]"; / text-overflow: "…" "…";
+ */
+
 /* TEXT OVERFLOW - CUSTOM STRINGS & TWO-VALUE SCROLL OVERFLOW */
 
 /* CUSTOM OVERFLOW STRING INSTEAD OF CLIP OR ELLIPSIS */
 .truncate-custom {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: " [more]";
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: " [more]";
 }
 
 .truncate-arrow {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: " →";
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: " →";
 }
 
 /* TWO-VALUE SYNTAX (<START> <END>) FOR SCROLLABLE CONTAINERS */
 .scroll-fade-text {
-    white-space: nowrap;
-    overflow-x: auto;
-    text-overflow: "…" "…";
+   white-space: nowrap;
+   overflow-x: auto;
+   text-overflow: "…" "…";
 }
 
 .scroll-custom-edges {
-    white-space: nowrap;
-    overflow-x: auto;
-    text-overflow: "« " " »";
+   white-space: nowrap;
+   overflow-x: auto;
+   text-overflow: "« " " »";
 }

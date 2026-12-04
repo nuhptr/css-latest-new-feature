@@ -1,0 +1,16 @@
+@import "../../demo.css";
+
+.outer {
+   height: 180px;
+   border: 1px dashed #58a6ff;
+   border-radius: 8px;
+   display: flex;
+
+   .box {
+      background: #1f6feb;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+   }
+}

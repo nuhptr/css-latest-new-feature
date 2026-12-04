@@ -1,0 +1,35 @@
+@import "../../demo.css";
+
+.bars {
+   display: flex;
+   align-items: flex-end;
+   gap: 8px;
+   height: 240px;
+
+   > div {
+      width: 36px;
+      border-radius: 6px 6px 0 0;
+   }
+}
+
+.avatar-stack {
+   display: flex;
+   margin-top: 1.5rem;
+
+   .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #21262d;
+      border: 2px solid #58a6ff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-left: -12px;
+      position: relative;
+
+      &:first-child {
+         margin-left: 0;
+      }
+   }
+}

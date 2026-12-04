@@ -1,13 +1,19 @@
+/**
+ * Fitur: @container scroll-state (stuck)
+ * Fungsi: Mendeteksi kapan elemen position: sticky sedang menempel di tepi container agar bisa diberi background, shadow, atau animasi tanpa IntersectionObserver JS.
+ * Sintaks: container-type: scroll-state; @container scroll-state(stuck: top) { ... }
+ */
+
 /* ENABLE SCROLL STATE QUERIES */
 .header {
-    container-type: scroll-state;
-    container-name: sticky-header;
+   container-type: scroll-state;
+   container-name: sticky-header;
 }
 
 /* STUCK: -- WHEN STICKY ELEMENT IS STUCK */
 @container sticky-header scroll-state(stuck: top) {
-    .header-inner {
-        /* EXAMPLE */
-        background: linear-gradient(to right, #f0f6fc, #c9d1d9);
-    }
+   .header-inner {
+      /* EXAMPLE */
+      background: linear-gradient(to right, #f0f6fc, #c9d1d9);
+   }
 }

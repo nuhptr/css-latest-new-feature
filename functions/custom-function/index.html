@@ -1,30 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@function — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>@function</h1>
-    <p class="desc">Reusable custom CSS function with @container logic.</p>
-    <div class="demo">
-        <div class="wrapper">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>@function — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>@function</h1>
+      <p class="desc">Reusable custom CSS function with @container logic.</p>
+      <div class="demo">
+         <div class="wrapper">
             <div class="container">
-                <h2>Resize this panel</h2>
-                <div class="chip">Item A</div>
-                <div class="chip">Item B</div>
+               <h2>Resize this panel</h2>
+               <div class="chip">Item A</div>
+               <div class="chip">Item B</div>
             </div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* RESPONSIVE VALUE FUNCTION */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: @function (CSS Custom Functions)
+ * Fungsi: Membuat fungsi CSS kustom dengan parameter yang bisa dipakai ulang dan mendukung logika kondisional seperti @container atau @media di dalamnya.
+ * Sintaks: @function --name(--arg1, --arg2) { result: ...; }
+ */
+
+/* RESPONSIVE VALUE FUNCTION */
 @function --narrow-wide(--narrow, --wide) {
     result: var(--wide);
     @container (width &lt; 300px) {
@@ -39,9 +48,12 @@
 h2 {
     font-size: --narrow-wide(1rem, 0.7rem);
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;wrapper&quot;&gt;
     &lt;div class=&quot;container&quot;&gt;
         &lt;h2&gt;Resize this panel&lt;/h2&gt;
@@ -49,17 +61,17 @@ h2 {
         &lt;div class=&quot;chip&quot;&gt;Item B&lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

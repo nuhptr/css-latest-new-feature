@@ -1,29 +1,33 @@
-/* MARGIN TRIM - REMOVE EXCESS MARGIN ON FIRST/LAST CHILDREN */
+/**
+ * Fitur: margin-trim
+ * Fungsi: Menghapus margin berlebih pada elemen anak pertama dan/atau terakhir di dalam container secara otomatis tanpa perlu selector :first-child / :last-child.
+ * Sintaks: margin-trim: block | block-start | block-end | inline;
+ */
 
-/* TRIM TOP AND BOTTOM MARGINS IN A VERTICAL STACK */
+/* PANGKAS MARGIN ATAS & BAWAH PADA STACK VERTIKAL */
 .stack {
-    margin-trim: block;
+   margin-trim: block;
+
+   > p {
+      margin-block: 40px;
+   }
 }
 
-.stack > p {
-    margin-block: 40px;
-}
-
-/* TRIM ONLY THE START (TOP) MARGIN */
+/* PANGKAS HANYA MARGIN AWAL (ATAS) */
 .stack-start {
-    margin-trim: block-start;
+   margin-trim: block-start;
 }
 
-/* TRIM ONLY THE END (BOTTOM) MARGIN */
+/* PANGKAS HANYA MARGIN AKHIR (BAWAH) */
 .stack-end {
-    margin-trim: block-end;
+   margin-trim: block-end;
 }
 
-/* TRIM LEFT AND RIGHT MARGINS IN A HORIZONTAL FLOW */
+/* PANGKAS MARGIN KIRI & KANAN PADA FLOW HORIZONTAL */
 .row {
-    margin-trim: inline;
-}
+   margin-trim: inline;
 
-.row > .item {
-    margin-inline: 16px;
+   > .item {
+      margin-inline: 16px;
+   }
 }

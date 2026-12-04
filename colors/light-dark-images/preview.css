@@ -1,0 +1,19 @@
+@import "../../demo.css";
+
+.grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 1rem;
+
+   .card {
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+
+      .preview-box {
+         height: 96px;
+         border-radius: 8px;
+         margin-top: 0.75rem;
+      }
+   }
+}

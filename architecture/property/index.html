@@ -1,50 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@property — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>@property</h1>
-    <p class="desc">Typed custom property registered with syntax, inherits, and initial-value.</p>
-    <div class="demo">
-        <p class="prop-text">This text inherits or resolves <code>--custom</code> typed as <code>&lt;color&gt;</code>.</p>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* @property */
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>@property — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>@property</h1>
+      <p class="desc">Typed custom property registered with syntax, inherits, and initial-value.</p>
+      <div class="demo">
+         <p class="prop-text">
+            This text inherits or resolves
+            <code>--custom</code>
+            typed as
+            <code>&lt;color&gt;</code>
+            .
+         </p>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: @property (Typed Custom Properties)
+ * Fungsi: Mendaftarkan CSS custom property dengan tipe data (syntax), aturan inheritance, dan nilai awal sehingga variabel CSS bisa dianimasikan atau ditransisikan dengan mulus.
+ * Sintaks: @property --name { syntax: &quot;&lt;color&gt;&quot;; inherits: false; initial-value: red; }
+ */
 
+/* DAFTARKAN VARIABEL BERTIPE &lt;color&gt; AGAR BISA DITRANSISIKAN SECARA HALUS */
 @property --custom {
     syntax: &quot;&lt;color&gt;&quot;;
     inherits: false;
-    initial-value: red;
+    initial-value: #58a6ff;
 }
 
+/* KARENA inherits: false, ELEMEN ANAK AKAN MEMAKAI initial-value (#58a6ff) KECUALI DI-SET ULANG */
 body {
-    --custom: green;
+    --custom: #22c55e;
+}
+
+.prop-text {
+    --custom: #58a6ff;
     color: var(--custom);
+    transition: --custom 300ms ease;
+
+    &amp;:hover {
+        --custom: #f59e0b;
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;p class=&quot;prop-text&quot;&gt;This text inherits or resolves &lt;code&gt;--custom&lt;/code&gt; typed as &lt;code&gt;&amp;lt;color&amp;gt;&lt;/code&gt;.&lt;/p&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

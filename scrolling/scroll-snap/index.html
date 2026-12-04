@@ -1,30 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scroll-snap-type: pair — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>scroll-snap-type: pair</h1>
-    <p class="desc">Snap directly to paired 2D X/Y waypoint coordinates instead of snapping axes independently.</p>
-    <div class="demo">
-        <div class="map-viewport">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>scroll-snap-type: pair — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>scroll-snap-type: pair</h1>
+      <p class="desc">
+         Snap directly to paired 2D X/Y waypoint coordinates instead of snapping axes independently.
+      </p>
+      <div class="demo">
+         <div class="map-viewport">
             <div class="map-canvas">
-                <div class="map-waypoint point-a">Point A</div>
-                <div class="map-waypoint point-b">Point B</div>
-                <div class="map-waypoint point-c">Point C</div>
+               <div class="map-waypoint point-a">Point A</div>
+               <div class="map-waypoint point-b">Point B</div>
+               <div class="map-waypoint point-c">Point C</div>
             </div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* SCROLL SNAP TYPE: PAIR - 2D PAIRED SNAPPING */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: scroll-snap-type: pair
+ * Fungsi: Memaksa scroll 2D langsung menempel (snap) ke pasangan koordinat X/Y target (misalnya titik peta), bukan melakukan snap sumbu X dan Y secara terpisah.
+ * Sintaks: scroll-snap-type: pair mandatory;
+ */
+
+/* SCROLL SNAP TYPE: PAIR - 2D PAIRED SNAPPING */
 
 /* OLD WAY: SNAPS X AND Y INDEPENDENTLY (CAN LAND IN EMPTY SPACE) */
 .canvas-both {
@@ -41,9 +52,12 @@
 .map-waypoint {
     scroll-snap-align: center;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;map-viewport&quot;&gt;
     &lt;div class=&quot;map-canvas&quot;&gt;
         &lt;div class=&quot;map-waypoint point-a&quot;&gt;Point A&lt;/div&gt;
@@ -51,17 +65,17 @@
         &lt;div class=&quot;map-waypoint point-c&quot;&gt;Point C&lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

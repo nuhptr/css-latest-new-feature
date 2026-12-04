@@ -1,19 +1,25 @@
+/**
+ * Fitur: offset-path dengan shape()
+ * Fungsi: Menganimasikan elemen mengikuti jalur gerak vektor yang responsif langsung di CSS menggunakan satuan relatif dan perintah curve/line yang mudah dibaca.
+ * Sintaks: offset-path: shape(from ..., curve to ... with ..., line to ...);
+ */
+
 .offset-path {
-    offset-path: shape(
-        from 20px 100px,
-        curve to 100px 40px with 50px 40px,
-        curve to 200px 100px with 150px 40px,
-        line to 300px 100px
-    );
-    animation: move 2.5s linear infinite;
+   offset-path: shape(
+      from 20px 100px,
+      curve to 100px 40px with 50px 40px,
+      curve to 200px 100px with 150px 40px,
+      line to 300px 100px
+   );
+   animation: move 2.5s linear infinite;
 }
 
 @keyframes move {
-    from {
-        offset-distance: 0%;
-    }
+   from {
+      offset-distance: 0%;
+   }
 
-    to {
-        offset-distance: 100%;
-    }
+   to {
+      offset-distance: 100%;
+   }
 }

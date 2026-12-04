@@ -1,26 +1,25 @@
-/* TRIM NORMAL */
-.text {
-    text-box: normal;
+/**
+ * Fitur: text-box (text-box-trim & text-box-edge)
+ * Fungsi: Memangkas ruang vertikal kosong (half-leading) di atas dan bawah teks agar perataan judul, badge, dan tombol terlihat presisi secara optik.
+ * Sintaks: text-box: trim-both cap alphabetic;
+ */
+
+/* DEFAULT — TIDAK MEMANGKAS RUANG ATAS/BAWAH */
+.text-normal {
+   text-box: normal;
 }
 
-/* TRIM START */
-.text {
-    text-box: trim-start cap text;
+/* TRIM-START — HANYA MEMANGKAS BAGIAN ATAS SAMPAI TINGGI HURUF KAPITAL (CAP) */
+.text-trim-start {
+   text-box: trim-start cap text;
 }
 
-/* TRIM CAP: TRIMS TOP TO CAPITAL LETTER HEIGHT */
-/* TRIM BOTH: TOP TO CAPITAL LETTER HEIGHT */
-/* TEXT: DEFAULT, KEEPS HALF-LEADING ABOVE */
-/* EX: TRIMS TOP TO LOWERCASE X HEIGHT */
-.text {
-    text-box: trim-both cap text;
+/* TRIM-BOTH CAP — PANGKAS ATAS (HURUF KAPITAL) & BAWAH (BASELINE ALPHABETIC) */
+.text-cap-alphabetic {
+   text-box: trim-both cap alphabetic;
 }
-.text {
-    text-box: trim-both text text;
-}
-.text {
-    text-box: trim-both ex text;
-}
-.text {
-    text-box: trim-both cap alphabethic;
+
+/* TRIM-BOTH EX — PANGKAS ATAS SAMPAI TINGGI HURUF KECIL 'x' */
+.text-ex-alphabetic {
+   text-box: trim-both ex alphabetic;
 }

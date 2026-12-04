@@ -1,0 +1,17 @@
+@import "../../demo.css";
+
+:root {
+   --icon-size: 0.5rem;
+   --icon-offset: 0.5rem;
+   --foreground-color: #e6edf3;
+   --line-height: 1.5;
+   --base-height: 2.5rem;
+}
+
+.chat-input {
+   width: 100%;
+   background: #0d1117;
+   border: 1px solid #30363d;
+   border-radius: 8px;
+   font: inherit;
+}

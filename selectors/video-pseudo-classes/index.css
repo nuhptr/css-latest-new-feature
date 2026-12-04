@@ -1,28 +1,36 @@
-/* VIDEO PSEUDO-CLASSES - STYLE MEDIA PLAYBACK STATES WITHOUT JAVASCRIPT */
+/**
+ * Fitur: Media / Video Pseudo-Classes
+ * Fungsi: Menata elemen <video> maupun layout sekitarnya (dengan :has()) secara langsung berdasarkan status pemutaran media tanpa event listener JavaScript.
+ * Sintaks: :playing, :paused, :seeking, :buffering, :muted
+ */
 
-video:playing {
-    outline: 2px solid #22c55e;
+video {
+   &:playing {
+      outline: 2px solid #22c55e;
+   }
+
+   &:paused {
+      filter: brightness(0.75);
+   }
+
+   &:seeking {
+      opacity: 0.85;
+   }
+
+   &:buffering {
+      cursor: progress;
+      filter: blur(2px);
+   }
+
+   &:muted {
+      border: 2px solid #f59e0b;
+   }
 }
 
-video:paused {
-    filter: brightness(0.75);
-}
-
-video:seeking {
-    opacity: 0.85;
-}
-
-video:buffering {
-    cursor: progress;
-    filter: blur(2px);
-}
-
-video:muted {
-    border: 2px solid #f59e0b;
-}
-
-/* DIM SURROUNDING PAGE LAYOUT WHEN VIDEO IS PLAYING */
-.player-shell:has(video:playing) {
-    background-color: #09090b;
-    color: #a1a1aa;
+/* REDUPKAN LAYOUT SEKITAR SAAT VIDEO SEDANG DIPUTAR */
+.player-shell {
+   &:has(video:playing) {
+      background-color: #09090b;
+      color: #a1a1aa;
+   }
 }

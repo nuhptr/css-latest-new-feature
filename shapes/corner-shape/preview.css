@@ -1,0 +1,19 @@
+@import "../../demo.css";
+
+.grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+   gap: 1rem;
+
+   .box {
+      height: 110px;
+      background: linear-gradient(135deg, #58a6ff, #8957e5);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+
+      &.notch-demo {
+         border-radius: 32px;
+      }
+   }
+}

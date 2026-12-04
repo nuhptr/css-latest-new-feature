@@ -1,28 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shape() Function — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./shape-function.css" />
-    <link rel="stylesheet" href="./offset-path.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>shape() Function</h1>
-    <p class="desc">Responsive SVG-like clip-path shapes using CSS units and commands.</p>
-    <div class="demo">
-        <div class="shape-row">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>shape() Function — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./shape-function.css" />
+      <link rel="stylesheet" href="./offset-path.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>shape() Function</h1>
+      <p class="desc">Responsive SVG-like clip-path shapes using CSS units and commands.</p>
+      <div class="demo">
+         <div class="shape-row">
             <div class="star shape-box"></div>
             <div class="star-arc shape-box"></div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — shape-function.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* Using line commands */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — shape-function.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: clip-path dengan shape()
+ * Fungsi: Membuat bentuk potongan (clip-path) layaknya SVG langsung di CSS menggunakan persentase, satuan CSS, dan perintah line to / arc to / close yang responsif.
+ * Sintaks: clip-path: shape(from 50% 0%, line to ..., arc to ... of ..., close);
+ */
+
+/* Using line commands */
 
 .star {
     clip-path: shape(
@@ -52,10 +61,19 @@
         close
     );
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — offset-path.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>.offset-path {
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — offset-path.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: offset-path dengan shape()
+ * Fungsi: Menganimasikan elemen mengikuti jalur gerak vektor yang responsif langsung di CSS menggunakan satuan relatif dan perintah curve/line yang mudah dibaca.
+ * Sintaks: offset-path: shape(from ..., curve to ... with ..., line to ...);
+ */
+
+.offset-path {
     offset-path: shape(
         from 20px 100px,
         curve to 100px 40px with 50px 40px,
@@ -74,24 +92,27 @@
         offset-distance: 100%;
     }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;shape-row&quot;&gt;
     &lt;div class=&quot;star shape-box&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;star-arc shape-box&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

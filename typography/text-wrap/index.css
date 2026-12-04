@@ -1,23 +1,30 @@
+/**
+ * Fitur: text-wrap: balance
+ * Fungsi: Menyeimbangkan panjang baris teks pada judul multi-baris secara otomatis agar baris terakhir tidak menyisakan satu kata gantung.
+ * Sintaks: text-wrap: balance;
+ */
+
 .main-header-title-container {
-    /* ... */
+   max-width: 600px;
+   margin-inline: auto;
 }
 
 .main-header-title {
-    font-size: 5.5rem;
-    /* UPDATE HERE */
-    text-wrap: balance;
-    line-height: 100px;
+   font-size: 5.5rem;
+   /* MENYEIMBANGKAN PANJANG SETIAP BARIS JUDUL */
+   text-wrap: balance;
+   line-height: 100px;
 
-    @media (max-width: 1200px) {
-        font-size: 4rem;
-        line-height: normal;
-    }
+   @media (max-width: 1200px) {
+      font-size: 4rem;
+      line-height: normal;
+   }
 
-    @media (max-width: 800px) {
-        font-size: 3.25rem;
-    }
+   @media (max-width: 800px) {
+      font-size: 3.25rem;
+   }
 
-    @media (max-width: 615px) {
-        font-size: 2.5rem;
-    }
+   @media (max-width: 615px) {
+      font-size: 2.5rem;
+   }
 }

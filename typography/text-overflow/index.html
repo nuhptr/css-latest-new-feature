@@ -1,26 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>text-overflow — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>text-overflow</h1>
-    <p class="desc">Custom overflow strings and two-value scroll edge indicators.</p>
-    <div class="demo">
-        <p class="box truncate-custom">This long sentence will truncate with a custom [more] string instead of ellipsis.</p>
-        <p class="box truncate-arrow">This long sentence will truncate with a custom arrow indicator at the end.</p>
-        <p class="box scroll-fade-text">Scroll horizontally through this long line of text to see start and end overflow markers appear dynamically.</p>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* TEXT OVERFLOW - CUSTOM STRINGS &amp; TWO-VALUE SCROLL OVERFLOW */
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>text-overflow — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>text-overflow</h1>
+      <p class="desc">Custom overflow strings and two-value scroll edge indicators.</p>
+      <div class="demo">
+         <p class="box truncate-custom">
+            This long sentence will truncate with a custom [more] string instead of ellipsis.
+         </p>
+         <p class="box truncate-arrow">
+            This long sentence will truncate with a custom arrow indicator at the end.
+         </p>
+         <p class="box scroll-fade-text">
+            Scroll horizontally through this long line of text to see start and end overflow markers
+            appear dynamically.
+         </p>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: text-overflow (String Kustom &amp; Dua Nilai)
+ * Fungsi: Memotong teks yang meluber dengan string kustom apa pun selain ellipsis, serta mendukung dua nilai (&lt;start&gt; &lt;end&gt;) untuk penanda overflow di kedua sisi saat scroll.
+ * Sintaks: text-overflow: &quot; [more]&quot;; / text-overflow: &quot;…&quot; &quot;…&quot;;
+ */
+
+/* TEXT OVERFLOW - CUSTOM STRINGS &amp; TWO-VALUE SCROLL OVERFLOW */
 
 /* CUSTOM OVERFLOW STRING INSTEAD OF CLIP OR ELLIPSIS */
 .truncate-custom {
@@ -47,23 +63,26 @@
     overflow-x: auto;
     text-overflow: &quot;« &quot; &quot; »&quot;;
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;p class=&quot;box truncate-custom&quot;&gt;This long sentence will truncate with a custom [more] string instead of ellipsis.&lt;/p&gt;
 &lt;p class=&quot;box truncate-arrow&quot;&gt;This long sentence will truncate with a custom arrow indicator at the end.&lt;/p&gt;
 &lt;p class=&quot;box scroll-fade-text&quot;&gt;Scroll horizontally through this long line of text to see start and end overflow markers appear dynamically.&lt;/p&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>

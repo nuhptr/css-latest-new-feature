@@ -1,45 +1,49 @@
-/* TEXT-DECORATION-INSET - SHORTEN, EXTEND, OR ANIMATE UNDERLINES */
+/**
+ * Fitur: text-decoration-inset
+ * Fungsi: Memperpendek, memperpanjang, memisahkan garis bawah tautan yang berdekatan, atau menganimasikan garis bawah (seperti animasi hover dari tengah) tanpa pseudo-element.
+ * Sintaks: text-decoration-inset: <length>{1,2} | auto;
+ */
 
-/* INSET BOTH ENDS OF AN UNDERLINE */
+/* PERPENDEK KEDUA UJUNG GARIS BAWAH */
 .underline-inset {
-    text-decoration: underline;
-    text-decoration-inset: 0.5em;
+   text-decoration: underline;
+   text-decoration-inset: 0.5em;
 }
 
-/* EXTEND (OUTSET) UNDERLINE PAST TEXT BOUNDARIES */
+/* PERPANJANG GARIS BAWAH MELEWATI BATAS TEKS */
 .underline-outset {
-    text-decoration: underline;
-    text-decoration-inset: -0.25em;
+   text-decoration: underline;
+   text-decoration-inset: -0.25em;
 }
 
-/* TWO-VALUE SYNTAX (<START> <END>) */
+/* DUA NILAI (<START> <END>) */
 .underline-asymmetric {
-    text-decoration: underline;
-    text-decoration-inset: 0.25em 1em;
+   text-decoration: underline;
+   text-decoration-inset: 0.25em 1em;
 }
 
-/* AUTO - SEPARATES ADJACENT LINK UNDERLINES AUTOMATICALLY */
+/* AUTO — PISAHKAN GARIS BAWAH LINK YANG BERSEBELAHAN */
 .adjacent-link {
-    text-decoration: underline;
-    text-decoration-inset: auto;
+   text-decoration: underline;
+   text-decoration-inset: auto;
 }
 
-/* CENTER-GROWING HOVER UNDERLINE ANIMATION */
+/* ANIMASI GARIS BAWAH TUMBUH DARI TENGAH SAAT HOVER */
 .nav-link {
-    text-decoration: underline 2px currentColor;
-    text-underline-offset: 4px;
-    text-decoration-inset: 50%;
-    transition: text-decoration-inset 250ms ease;
+   text-decoration: underline 2px currentColor;
+   text-underline-offset: 4px;
+   text-decoration-inset: 50%;
+   transition: text-decoration-inset 250ms ease;
+
+   &:hover {
+      text-decoration-inset: 0%;
+   }
 }
 
-.nav-link:hover {
-    text-decoration-inset: 0%;
-}
-
-/* HIGHLIGHT EFFECT WITH OFFSET & SKIP-INK */
+/* EFEK HIGHLIGHT DENGAN OFFSET & SKIP-INK */
 .highlight-text {
-    text-decoration: underline 0.8em #fde047;
-    text-underline-offset: -0.6em;
-    text-decoration-skip-ink: none;
-    text-decoration-inset: -0.15em;
+   text-decoration: underline 0.8em #fde047;
+   text-underline-offset: -0.6em;
+   text-decoration-skip-ink: none;
+   text-decoration-inset: -0.15em;
 }

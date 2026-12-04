@@ -1,89 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS Carousel — CSS Latest Features</title>
-    <link rel="stylesheet" href="./demo.css" />
-    <link rel="stylesheet" href="./index.css" />
-</head>
-<body>
-    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-    <h1>CSS Carousel</h1>
-    <p class="desc">Native carousel with ::scroll-marker and ::scroll-button pseudo-elements.</p>
-    <div class="demo">
-        <div class="carousel">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>CSS Carousel — CSS Latest Features</title>
+      <link rel="stylesheet" href="./preview.css" />
+      <link rel="stylesheet" href="./index.css" />
+   </head>
+   <body>
+      <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+      <h1>CSS Carousel</h1>
+      <p class="desc">Native carousel with ::scroll-marker and ::scroll-button pseudo-elements.</p>
+      <div class="demo">
+         <div class="carousel">
             <div class="item">Slide 1</div>
             <div class="item">Slide 2</div>
             <div class="item">Slide 3</div>
             <div class="item">Slide 4</div>
-        </div>
-    </div>
-    <details class="code-panel">
-        <summary>Show Code (CSS &amp; HTML)</summary>
-        <div class="code-block">
-            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-            <pre><code>/* CONTAINER */
+         </div>
+      </div>
+      <details class="code-panel">
+         <summary>Show Code (CSS &amp; HTML)</summary>
+         <div class="code-block">
+            <div class="code-header">
+               <span>CSS — index.css</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>/**
+ * Fitur: CSS Carousel Pseudo-Elements
+ * Fungsi: Membuat indikator titik navigasi (::scroll-marker) dan tombol geser kiri/kanan (::scroll-button) untuk carousel murni dengan CSS tanpa JavaScript.
+ * Sintaks: scroll-marker-group, ::scroll-marker, ::scroll-button(left | right)
+ */
+
 .carousel {
     scroll-marker-group: after;
-}
 
-/* CREATE MARKERS */
-.item::scroll-marker {
-    content: &quot;&quot;;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
+    /* GRUP INDIKATOR TITIK */
+    &amp;::scroll-marker-group {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+    }
 
-/* ACTIVE MARKER */
-::scroll-marker:target-current {
-    background: #58a6ff;
-}
+    /* TOMBOL GESER KIRI &amp; KANAN */
+    &amp;::scroll-button(*) {
+        background: #21262d;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        width: 36px;
+        height: 36px;
+    }
 
-/* MARKER GROUP STYLING */
-.carousel::scroll-marker-group {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-}
+    &amp;::scroll-button(left) {
+        content: &quot;&lt;-&quot;;
+    }
 
-/* CREATE SCROLL BUTTONS */
-::scroll-button(left) {
-    content: &quot;&lt;-&quot;;
-}
-::scroll-button(right) {
-    content: &quot;-&gt;&quot;;
-}
+    &amp;::scroll-button(right) {
+        content: &quot;-&gt;&quot;;
+    }
 
-/* SCROLL BUTTON STYLING */
-::scroll-button {
-    background: #21262d;
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    width: 36px;
-    height: 36px;
+    /* TITIK MARKER PER SLIDE */
+    .item {
+        &amp;::scroll-marker {
+            content: &quot;&quot;;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        &amp;::scroll-marker:target-current {
+            background: #58a6ff;
+        }
+    }
 }</code></pre>
-        </div>
-        <div class="code-block">
-            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+         </div>
+         <div class="code-block">
+            <div class="code-header">
+               <span>HTML</span>
+               <button class="copy-btn" type="button">Copy</button>
+            </div>
             <pre><code>&lt;div class=&quot;carousel&quot;&gt;
     &lt;div class=&quot;item&quot;&gt;Slide 1&lt;/div&gt;
     &lt;div class=&quot;item&quot;&gt;Slide 2&lt;/div&gt;
     &lt;div class=&quot;item&quot;&gt;Slide 3&lt;/div&gt;
     &lt;div class=&quot;item&quot;&gt;Slide 4&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-        </div>
-    </details>
-    <script>
-document.querySelectorAll(".copy-btn").forEach((btn) => {
+         </div>
+      </details>
+      <script>
+         document.querySelectorAll(".copy-btn").forEach((btn) => {
             btn.addEventListener("click", async () => {
-                const code = btn.closest(".code-block").querySelector("code").textContent;
-                await navigator.clipboard.writeText(code);
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = "Copy"), 1500);
-            });
-        });
-    </script>
-</body>
+               const code = btn.closest(".code-block").querySelector("code").textContent
+               await navigator.clipboard.writeText(code)
+               btn.textContent = "Copied!"
+               setTimeout(() => (btn.textContent = "Copy"), 1500)
+            })
+         })
+      </script>
+   </body>
 </html>
