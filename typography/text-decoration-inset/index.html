@@ -1,187 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>text-decoration-inset — CSS Latest Features</title>
-   <link rel="stylesheet" href="./index.css" />
-   <style>
-      body {
-         font-family: system-ui, -apple-system, sans-serif;
-         background: #0d1117;
-         color: #e6edf3;
-         margin: 0;
-         padding: 2rem;
-         line-height: 1.5;
-      }
-      .back-link {
-         display: inline-block;
-         margin-bottom: 1.5rem;
-         color: #58a6ff;
-         text-decoration: none;
-         font-size: 0.9rem;
-      }
-      .back-link:hover { text-decoration: underline; }
-      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
-      .desc { color: #8b949e; margin: 0 0 1.5rem; }
-      .demo {
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         padding: 1.5rem;
-         max-width: 720px;
-      }
-      .code-panel {
-         margin-top: 1.5rem;
-         max-width: 720px;
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         overflow: hidden;
-      }
-      .code-panel summary {
-         cursor: pointer;
-         padding: 0.85rem 1.15rem;
-         font-weight: 600;
-         font-size: 0.95rem;
-         color: #79c0ff;
-         user-select: none;
-         list-style: none;
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-      }
-      .code-panel summary::after {
-         content: "▼";
-         font-size: 0.75rem;
-         color: #8b949e;
-         transition: transform 150ms;
-      }
-      .code-panel[open] summary::after {
-         transform: rotate(180deg);
-      }
-      .code-panel[open] summary {
-         border-bottom: 1px solid #30363d;
-      }
-      .code-block {
-         border-bottom: 1px solid #21262d;
-      }
-      .code-block:last-child {
-         border-bottom: none;
-      }
-      .code-header {
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-         padding: 0.5rem 1.15rem;
-         background: #0d1117;
-         font-size: 0.8rem;
-         color: #8b949e;
-      }
-      .copy-btn {
-         background: #21262d;
-         color: #e6edf3;
-         border: 1px solid #30363d;
-         border-radius: 6px;
-         padding: 0.2rem 0.6rem;
-         font-size: 0.75rem;
-         cursor: pointer;
-      }
-      .copy-btn:hover {
-         border-color: #58a6ff;
-      }
-      .code-panel pre {
-         margin: 0;
-         padding: 1rem 1.15rem;
-         overflow-x: auto;
-         background: #0d1117;
-         font-size: 0.85rem;
-         line-height: 1.5;
-      }
-      .code-panel code {
-         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-         color: #e6edf3;
-      }
-      p { font-size: 1.15rem; margin: 0.85rem 0; }
-   </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>text-decoration-inset — CSS Latest Features</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./index.css" />
 </head>
 <body>
-   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-   <h1>text-decoration-inset</h1>
-   <p class="desc">Shorten, extend, or animate text underlines cleanly without pseudo-elements.</p>
-   <div class="demo">
-      <p><span class="underline-inset">Inset underline (0.5em)</span></p>
-      <p><span class="underline-outset">Outset underline (-0.25em)</span></p>
-      <p><a class="nav-link" href="#demo" style="color: #58a6ff;">Hover me for center-growing underline</a></p>
-      <p><span class="highlight-text" style="color: #0d1117;">Highlight effect with offset &amp; skip-ink</span></p>
-   </div>
-   <details class="code-panel">
-      <summary>Show Code (CSS &amp; HTML)</summary>
-      <div class="code-block">
-         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>/* TEXT-DECORATION-INSET - SHORTEN, EXTEND, OR ANIMATE UNDERLINES */
+    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+    <h1>text-decoration-inset</h1>
+    <p class="desc">Shorten, extend, or animate text underlines cleanly without pseudo-elements.</p>
+    <div class="demo">
+        <div class="samples">
+            <p><span class="underline-inset">Inset underline (0.5em)</span></p>
+            <p><span class="underline-outset">Outset underline (-0.25em)</span></p>
+            <p><a class="nav-link" href="#demo">Hover me for center-growing underline</a></p>
+            <p><span class="highlight-text">Highlight effect with offset &amp; skip-ink</span></p>
+        </div>
+    </div>
+    <details class="code-panel">
+        <summary>Show Code (CSS &amp; HTML)</summary>
+        <div class="code-block">
+            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>/* TEXT-DECORATION-INSET - SHORTEN, EXTEND, OR ANIMATE UNDERLINES */
 
 /* INSET BOTH ENDS OF AN UNDERLINE */
 .underline-inset {
-  text-decoration: underline;
-  text-decoration-inset: 0.5em;
+    text-decoration: underline;
+    text-decoration-inset: 0.5em;
 }
 
 /* EXTEND (OUTSET) UNDERLINE PAST TEXT BOUNDARIES */
 .underline-outset {
-  text-decoration: underline;
-  text-decoration-inset: -0.25em;
+    text-decoration: underline;
+    text-decoration-inset: -0.25em;
 }
 
 /* TWO-VALUE SYNTAX (&lt;START&gt; &lt;END&gt;) */
 .underline-asymmetric {
-  text-decoration: underline;
-  text-decoration-inset: 0.25em 1em;
+    text-decoration: underline;
+    text-decoration-inset: 0.25em 1em;
 }
 
 /* AUTO - SEPARATES ADJACENT LINK UNDERLINES AUTOMATICALLY */
 .adjacent-link {
-  text-decoration: underline;
-  text-decoration-inset: auto;
+    text-decoration: underline;
+    text-decoration-inset: auto;
 }
 
 /* CENTER-GROWING HOVER UNDERLINE ANIMATION */
 .nav-link {
-  text-decoration: underline 2px currentColor;
-  text-underline-offset: 4px;
-  text-decoration-inset: 50%;
-  transition: text-decoration-inset 250ms ease;
+    text-decoration: underline 2px currentColor;
+    text-underline-offset: 4px;
+    text-decoration-inset: 50%;
+    transition: text-decoration-inset 250ms ease;
 }
 
 .nav-link:hover {
-  text-decoration-inset: 0%;
+    text-decoration-inset: 0%;
 }
 
 /* HIGHLIGHT EFFECT WITH OFFSET &amp; SKIP-INK */
 .highlight-text {
-  text-decoration: underline 0.8em #fde047;
-  text-underline-offset: -0.6em;
-  text-decoration-skip-ink: none;
-  text-decoration-inset: -0.15em;
+    text-decoration: underline 0.8em #fde047;
+    text-underline-offset: -0.6em;
+    text-decoration-skip-ink: none;
+    text-decoration-inset: -0.15em;
 }</code></pre>
-      </div>
-      <div class="code-block">
-         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>&lt;p&gt;&lt;span class=&quot;underline-inset&quot;&gt;Inset underline (0.5em)&lt;/span&gt;&lt;/p&gt;
-&lt;p&gt;&lt;span class=&quot;underline-outset&quot;&gt;Outset underline (-0.25em)&lt;/span&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#demo&quot; style=&quot;color: #58a6ff;&quot;&gt;Hover me for center-growing underline&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;span class=&quot;highlight-text&quot; style=&quot;color: #0d1117;&quot;&gt;Highlight effect with offset &amp;amp; skip-ink&lt;/span&gt;&lt;/p&gt;</code></pre>
-      </div>
-   </details>
-   <script>
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-         btn.addEventListener('click', async () => {
-            const code = btn.closest('.code-block').querySelector('code').textContent;
-            await navigator.clipboard.writeText(code);
-            btn.textContent = 'Copied!';
-            setTimeout(() => (btn.textContent = 'Copy'), 1500);
-         });
-      });
-   </script>
+        </div>
+        <div class="code-block">
+            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>&lt;div class=&quot;samples&quot;&gt;
+    &lt;p&gt;&lt;span class=&quot;underline-inset&quot;&gt;Inset underline (0.5em)&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;span class=&quot;underline-outset&quot;&gt;Outset underline (-0.25em)&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a class=&quot;nav-link&quot; href=&quot;#demo&quot;&gt;Hover me for center-growing underline&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;span class=&quot;highlight-text&quot;&gt;Highlight effect with offset &amp;amp; skip-ink&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+    </details>
+    <script>
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const code = btn.closest(".code-block").querySelector("code").textContent;
+                await navigator.clipboard.writeText(code);
+                btn.textContent = "Copied!";
+                setTimeout(() => (btn.textContent = "Copy"), 1500);
+            });
+        });
+    </script>
 </body>
 </html>

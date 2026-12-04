@@ -1,221 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>CSS Latest Features — Demo Hub</title>
-   <style>
-      * { box-sizing: border-box; }
-      body {
-         font-family: system-ui, -apple-system, sans-serif;
-         background: #0d1117;
-         color: #e6edf3;
-         margin: 0;
-         padding: 2.5rem 2rem;
-         line-height: 1.5;
-      }
-      main { max-width: 1080px; margin: 0 auto; }
-      header { margin-bottom: 2.5rem; }
-      h1 { margin: 0 0 0.5rem; font-size: 2rem; }
-      header p { margin: 0; color: #8b949e; }
-      .category { margin-bottom: 2.25rem; }
-      .category h2 { font-size: 1.15rem; margin: 0 0 0.85rem; color: #79c0ff; }
-      .category h2 span { color: #8b949e; font-weight: 400; font-size: 0.95rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.85rem; }
-      .card {
-         display: block;
-         padding: 1rem 1.15rem;
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         color: inherit;
-         text-decoration: none;
-         transition: border-color 150ms, transform 150ms;
-      }
-      .card:hover { border-color: #58a6ff; transform: translateY(-2px); }
-      .card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: #f0f6fc; }
-      .card p { margin: 0; font-size: 0.85rem; color: #8b949e; }
-   </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Latest Features — Demo Hub</title>
+    <link rel="stylesheet" href="./index.css" />
 </head>
 <body>
-   <main>
-      <header>
-         <h1>CSS Latest Features</h1>
-         <p>32 interactive HTML + CSS demos organized across 9 categories.</p>
-      </header>
-      <section class="category">
-         <h2>Architecture <span>(3)</span></h2>
-         <div class="grid">
-         <a class="card" href="./architecture/layer/index.html">
-            <h3>@layer</h3>
-            <p>Explicit cascade layer ordering with @layer.</p>
-         </a>
-         <a class="card" href="./architecture/nesting/index.html">
-            <h3>CSS Nesting</h3>
-            <p>Native CSS nesting with nested @media queries.</p>
-         </a>
-         <a class="card" href="./architecture/property/index.html">
-            <h3>@property</h3>
-            <p>Typed custom property registered with syntax, inherits, and initial-value.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Colors <span>(4)</span></h2>
-         <div class="grid">
-         <a class="card" href="./colors/alpha/index.html">
-            <h3>alpha()</h3>
-            <p>Adjust transparency of any color token while preserving its color space.</p>
-         </a>
-         <a class="card" href="./colors/contrast-color/index.html">
-            <h3>contrast-color()</h3>
-            <p>Automatically picks accessible black or white text for any background color.</p>
-         </a>
-         <a class="card" href="./colors/light-dark-images/index.html">
-            <h3>light-dark() with Images &amp; Gradients</h3>
-            <p>Swap background images and CSS gradients automatically by color-scheme.</p>
-         </a>
-         <a class="card" href="./colors/relative-color/index.html">
-            <h3>Relative Color Syntax</h3>
-            <p>Derive borders, hover backgrounds, and shadows from a single oklch() variable.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Functions <span>(5)</span></h2>
-         <div class="grid">
-         <a class="card" href="./functions/custom-function/index.html">
-            <h3>@function</h3>
-            <p>Reusable custom CSS function with @container logic.</p>
-         </a>
-         <a class="card" href="./functions/if-function/index.html">
-            <h3>if()</h3>
-            <p>Inline conditional CSS values using style() and media() queries.</p>
-         </a>
-         <a class="card" href="./functions/progress/index.html">
-            <h3>progress()</h3>
-            <p>Normalize any value between min and max into a 0–1 ratio for bars, thresholds, and fluid sizing.</p>
-         </a>
-         <a class="card" href="./functions/random/index.html">
-            <h3>random()</h3>
-            <p>Generate native random values and stepped hues directly in CSS.</p>
-         </a>
-         <a class="card" href="./functions/sibling-index/index.html">
-            <h3>sibling-index() &amp; sibling-count()</h3>
-            <p>Dynamic bar heights, rainbow hues, and reverse-stacked avatars using sibling math.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Layout <span>(5)</span></h2>
-         <div class="grid">
-         <a class="card" href="./layout/anchor-positioning/index.html">
-            <h3>CSS Anchor Positioning</h3>
-            <p>Tether tooltips and popovers directly to trigger elements with automatic viewport flip fallbacks.</p>
-         </a>
-         <a class="card" href="./layout/container-queries/index.html">
-            <h3>Container Queries</h3>
-            <p>Resize the container below to switch the card layout at width &lt;= 450px.</p>
-         </a>
-         <a class="card" href="./layout/gap-decorations/index.html">
-            <h3>Gap Decorations</h3>
-            <p>Draw customizable rule lines inside Grid and Flexbox gaps without extra wrapper borders.</p>
-         </a>
-         <a class="card" href="./layout/margin-trim/index.html">
-            <h3>margin-trim</h3>
-            <p>Remove excess top and bottom margins on the first and last child inside a container.</p>
-         </a>
-         <a class="card" href="./layout/stretch/index.html">
-            <h3>stretch</h3>
-            <p>Fill available container space while respecting the element&#x27;s own margins.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Scrolling <span>(3)</span></h2>
-         <div class="grid">
-         <a class="card" href="./scrolling/carousel/index.html">
-            <h3>CSS Carousel</h3>
-            <p>Native carousel with ::scroll-marker and ::scroll-button pseudo-elements.</p>
-         </a>
-         <a class="card" href="./scrolling/scroll-snap/index.html">
-            <h3>scroll-snap-type: pair</h3>
-            <p>Snap directly to paired 2D X/Y waypoint coordinates instead of snapping axes independently.</p>
-         </a>
-         <a class="card" href="./scrolling/scroll-state/index.html">
-            <h3>scroll-state() Container Queries</h3>
-            <p>Style a sticky header when stuck to the top edge using @container scroll-state(stuck: top).</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Selectors <span>(2)</span></h2>
-         <div class="grid">
-         <a class="card" href="./selectors/has/index.html">
-            <h3>:has() Parent Selector</h3>
-            <p>Validate form field states on the parent .input-group without JavaScript.</p>
-         </a>
-         <a class="card" href="./selectors/video-pseudo-classes/index.html">
-            <h3>Video Pseudo-Classes</h3>
-            <p>Style video playback states (:playing, :paused, :muted, :seeking, :buffering) purely in CSS.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Shapes <span>(2)</span></h2>
-         <div class="grid">
-         <a class="card" href="./shapes/corner-shape/index.html">
-            <h3>corner-shape</h3>
-            <p>Customize box corners beyond circular border-radius (squircle, bevel, scoop, notch).</p>
-         </a>
-         <a class="card" href="./shapes/shape/index.html">
-            <h3>shape() Function</h3>
-            <p>Responsive SVG-like clip-path shapes using CSS units and commands.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>Typography <span>(5)</span></h2>
-         <div class="grid">
-         <a class="card" href="./typography/symbols/index.html">
-            <h3>symbols()</h3>
-            <p>Custom list markers and footnote counters using cyclic, fixed, symbolic, alphabetic, and numeric systems.</p>
-         </a>
-         <a class="card" href="./typography/text-box/index.html">
-            <h3>text-box</h3>
-            <p>Trim vertical half-leading above and below text to optically align headings and buttons.</p>
-         </a>
-         <a class="card" href="./typography/text-decoration-inset/index.html">
-            <h3>text-decoration-inset</h3>
-            <p>Shorten, extend, or animate text underlines cleanly without pseudo-elements.</p>
-         </a>
-         <a class="card" href="./typography/text-overflow/index.html">
-            <h3>text-overflow</h3>
-            <p>Custom overflow strings and two-value scroll edge indicators.</p>
-         </a>
-         <a class="card" href="./typography/text-wrap/index.html">
-            <h3>text-wrap: balance</h3>
-            <p>Automatically balance multi-line heading line lengths for cleaner typography.</p>
-         </a>
-         </div>
-      </section>
-      <section class="category">
-         <h2>UI Controls <span>(3)</span></h2>
-         <div class="grid">
-         <a class="card" href="./ui-controls/backdrop/index.html">
-            <h3>::backdrop &amp; @starting-style</h3>
-            <p>Smoothly animate a native &lt;dialog&gt; and its ::backdrop with transition-behavior: allow-discrete.</p>
-         </a>
-         <a class="card" href="./ui-controls/custom-select/index.html">
-            <h3>Custom Select (appearance: base-select)</h3>
-            <p>Style native &lt;select&gt; dropdowns and ::picker(select) without custom JS widgets.</p>
-         </a>
-         <a class="card" href="./ui-controls/field-sizing/index.html">
-            <h3>field-sizing: content</h3>
-            <p>Auto-growing textarea that expands with its content using zero JavaScript.</p>
-         </a>
-         </div>
-      </section>
-   </main>
+    <main>
+        <header>
+            <h1>CSS Latest Features</h1>
+            <p>32 interactive HTML + CSS demos organized across 9 categories.</p>
+        </header>
+        <section class="category">
+            <h2>Architecture <span>(3)</span></h2>
+            <div class="grid">
+                <a class="card" href="./architecture/layer/index.html">
+                    <h3>@layer</h3>
+                    <p>Explicit cascade layer ordering with @layer.</p>
+                </a>
+                <a class="card" href="./architecture/nesting/index.html">
+                    <h3>CSS Nesting</h3>
+                    <p>Native CSS nesting with nested @media queries.</p>
+                </a>
+                <a class="card" href="./architecture/property/index.html">
+                    <h3>@property</h3>
+                    <p>Typed custom property registered with syntax, inherits, and initial-value.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Colors <span>(4)</span></h2>
+            <div class="grid">
+                <a class="card" href="./colors/alpha/index.html">
+                    <h3>alpha()</h3>
+                    <p>Adjust transparency of any color token while preserving its color space.</p>
+                </a>
+                <a class="card" href="./colors/contrast-color/index.html">
+                    <h3>contrast-color()</h3>
+                    <p>Automatically picks accessible black or white text for any background color.</p>
+                </a>
+                <a class="card" href="./colors/light-dark-images/index.html">
+                    <h3>light-dark() with Images &amp; Gradients</h3>
+                    <p>Swap background images and CSS gradients automatically by color-scheme.</p>
+                </a>
+                <a class="card" href="./colors/relative-color/index.html">
+                    <h3>Relative Color Syntax</h3>
+                    <p>Derive borders, hover backgrounds, and shadows from a single oklch() variable.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Functions <span>(5)</span></h2>
+            <div class="grid">
+                <a class="card" href="./functions/custom-function/index.html">
+                    <h3>@function</h3>
+                    <p>Reusable custom CSS function with @container logic.</p>
+                </a>
+                <a class="card" href="./functions/if-function/index.html">
+                    <h3>if()</h3>
+                    <p>Inline conditional CSS values using style() and media() queries.</p>
+                </a>
+                <a class="card" href="./functions/progress/index.html">
+                    <h3>progress()</h3>
+                    <p>Normalize any value between min and max into a 0–1 ratio for bars, thresholds, and fluid sizing.</p>
+                </a>
+                <a class="card" href="./functions/random/index.html">
+                    <h3>random()</h3>
+                    <p>Generate native random values and stepped hues directly in CSS.</p>
+                </a>
+                <a class="card" href="./functions/sibling-index/index.html">
+                    <h3>sibling-index() &amp; sibling-count()</h3>
+                    <p>Dynamic bar heights, rainbow hues, and reverse-stacked avatars using sibling math.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Layout <span>(5)</span></h2>
+            <div class="grid">
+                <a class="card" href="./layout/anchor-positioning/index.html">
+                    <h3>CSS Anchor Positioning</h3>
+                    <p>Tether tooltips and popovers directly to trigger elements with automatic viewport flip fallbacks.</p>
+                </a>
+                <a class="card" href="./layout/container-queries/index.html">
+                    <h3>Container Queries</h3>
+                    <p>Resize the container below to switch the card layout at width &lt;= 450px.</p>
+                </a>
+                <a class="card" href="./layout/gap-decorations/index.html">
+                    <h3>Gap Decorations</h3>
+                    <p>Draw customizable rule lines inside Grid and Flexbox gaps without extra wrapper borders.</p>
+                </a>
+                <a class="card" href="./layout/margin-trim/index.html">
+                    <h3>margin-trim</h3>
+                    <p>Remove excess top and bottom margins on the first and last child inside a container.</p>
+                </a>
+                <a class="card" href="./layout/stretch/index.html">
+                    <h3>stretch</h3>
+                    <p>Fill available container space while respecting the element&#x27;s own margins.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Scrolling <span>(3)</span></h2>
+            <div class="grid">
+                <a class="card" href="./scrolling/carousel/index.html">
+                    <h3>CSS Carousel</h3>
+                    <p>Native carousel with ::scroll-marker and ::scroll-button pseudo-elements.</p>
+                </a>
+                <a class="card" href="./scrolling/scroll-snap/index.html">
+                    <h3>scroll-snap-type: pair</h3>
+                    <p>Snap directly to paired 2D X/Y waypoint coordinates instead of snapping axes independently.</p>
+                </a>
+                <a class="card" href="./scrolling/scroll-state/index.html">
+                    <h3>scroll-state() Container Queries</h3>
+                    <p>Style a sticky header when stuck to the top edge using @container scroll-state(stuck: top).</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Selectors <span>(2)</span></h2>
+            <div class="grid">
+                <a class="card" href="./selectors/has/index.html">
+                    <h3>:has() Parent Selector</h3>
+                    <p>Validate form field states on the parent .input-group without JavaScript.</p>
+                </a>
+                <a class="card" href="./selectors/video-pseudo-classes/index.html">
+                    <h3>Video Pseudo-Classes</h3>
+                    <p>Style video playback states (:playing, :paused, :muted, :seeking, :buffering) purely in CSS.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Shapes <span>(2)</span></h2>
+            <div class="grid">
+                <a class="card" href="./shapes/corner-shape/index.html">
+                    <h3>corner-shape</h3>
+                    <p>Customize box corners beyond circular border-radius (squircle, bevel, scoop, notch).</p>
+                </a>
+                <a class="card" href="./shapes/shape/index.html">
+                    <h3>shape() Function</h3>
+                    <p>Responsive SVG-like clip-path shapes using CSS units and commands.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>Typography <span>(5)</span></h2>
+            <div class="grid">
+                <a class="card" href="./typography/symbols/index.html">
+                    <h3>symbols()</h3>
+                    <p>Custom list markers and footnote counters using cyclic, fixed, symbolic, alphabetic, and numeric systems.</p>
+                </a>
+                <a class="card" href="./typography/text-box/index.html">
+                    <h3>text-box</h3>
+                    <p>Trim vertical half-leading above and below text to optically align headings and buttons.</p>
+                </a>
+                <a class="card" href="./typography/text-decoration-inset/index.html">
+                    <h3>text-decoration-inset</h3>
+                    <p>Shorten, extend, or animate text underlines cleanly without pseudo-elements.</p>
+                </a>
+                <a class="card" href="./typography/text-overflow/index.html">
+                    <h3>text-overflow</h3>
+                    <p>Custom overflow strings and two-value scroll edge indicators.</p>
+                </a>
+                <a class="card" href="./typography/text-wrap/index.html">
+                    <h3>text-wrap: balance</h3>
+                    <p>Automatically balance multi-line heading line lengths for cleaner typography.</p>
+                </a>
+            </div>
+        </section>
+        <section class="category">
+            <h2>UI Controls <span>(3)</span></h2>
+            <div class="grid">
+                <a class="card" href="./ui-controls/backdrop/index.html">
+                    <h3>::backdrop &amp; @starting-style</h3>
+                    <p>Smoothly animate a native &lt;dialog&gt; and its ::backdrop with transition-behavior: allow-discrete.</p>
+                </a>
+                <a class="card" href="./ui-controls/custom-select/index.html">
+                    <h3>Custom Select (appearance: base-select)</h3>
+                    <p>Style native &lt;select&gt; dropdowns and ::picker(select) without custom JS widgets.</p>
+                </a>
+                <a class="card" href="./ui-controls/field-sizing/index.html">
+                    <h3>field-sizing: content</h3>
+                    <p>Auto-growing textarea that expands with its content using zero JavaScript.</p>
+                </a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

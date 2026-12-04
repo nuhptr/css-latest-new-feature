@@ -1,0 +1,32 @@
+@import "../../demo.css";
+
+.box {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    border: 1px solid #30363d;
+
+    &.theme-dark {
+        --theme: dark;
+        color: #e6edf3;
+    }
+
+    &.theme-light {
+        --theme: light;
+        color: #0d1117;
+    }
+}
+
+.layout-demo {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+
+    .tile {
+        padding: 0.75rem 1rem;
+        background: #21262d;
+        border-radius: 6px;
+        flex: 1;
+        text-align: center;
+    }
+}

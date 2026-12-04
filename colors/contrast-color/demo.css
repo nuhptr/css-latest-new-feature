@@ -1,0 +1,19 @@
+@import "../../demo.css";
+
+.row,
+.picker-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.picker-row {
+    margin-top: 1.25rem;
+}
+
+.pill {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}

@@ -1,0 +1,14 @@
+@import "../../demo.css";
+
+.shape-row {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .shape-box {
+        width: 140px;
+        height: 140px;
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+    }
+}

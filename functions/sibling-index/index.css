@@ -4,31 +4,31 @@
 
 /* DYNAMIC WIDTH BASED ON POSITION */
 .dynamic {
-  width: calc(sibling-index() * 50px);
+    width: calc(sibling-index() * 50px);
 }
 
 /* STAGGERED ANIMATION DELAY */
 .animation {
-  animation: pop-in 0.4s ease both;
-  animation-delay: calc(sibling-index() * 100ms);
+    animation: pop-in 0.4s ease both;
+    animation-delay: calc(sibling-index() * 100ms);
 }
 
 /* RAINBOW HUE DISTRIBUTION ACROSS ALL SIBLINGS */
 .bars > div {
-  height: calc(sibling-index() * 40px);
-  background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
+    height: calc(sibling-index() * 40px);
+    background-color: hsl(calc(360 / sibling-count() * sibling-index()) 75% 55%);
 }
 
 /* STAGGERED MENU OPEN & REVERSE CLOSE TRANSITIONS */
 .menu.open > .menu-item {
-  transition-delay: calc((sibling-index() - 1) * 60ms);
+    transition-delay: calc((sibling-index() - 1) * 60ms);
 }
 
 .menu:not(.open) > .menu-item {
-  transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
+    transition-delay: calc((sibling-count() - sibling-index()) * 60ms);
 }
 
 /* REVERSE-STACKED OVERLAPPING AVATARS (LEFTMOST ON TOP) */
 .avatar-stack > .avatar {
-  z-index: calc(sibling-count() - sibling-index());
+    z-index: calc(sibling-count() - sibling-index());
 }

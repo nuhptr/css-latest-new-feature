@@ -1,0 +1,8 @@
+@import "../../demo.css";
+
+.box {
+    max-width: 340px;
+    padding: 0.6rem 0.85rem;
+    background: #21262d;
+    border-radius: 6px;
+}

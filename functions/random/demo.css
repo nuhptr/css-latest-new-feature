@@ -1,0 +1,20 @@
+@import "../../demo.css";
+
+.board {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+
+    .note {
+        width: 130px;
+        height: 110px;
+        padding: 0.75rem;
+        border-radius: 6px;
+        color: #0d1117;
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+        text-align: center;
+    }
+}

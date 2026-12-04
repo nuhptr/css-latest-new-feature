@@ -2,57 +2,57 @@
 
 /* BASIC SHORTHAND RULE FOR BOTH COLUMNS AND ROWS */
 .grid-rules {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  rule: 2px solid #30363d;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    rule: 2px solid #30363d;
 }
 
 /* INDEPENDENT COLUMN & ROW RULES WITH REPEATING PATTERNS */
 .patterned-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  column-rule-color: repeat(2, #ef4444) #22c55e;
-  column-rule-width: 2px 6px;
-  column-rule-style: solid dotted;
-  row-rule: 2px dashed #3b82f6;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    column-rule-color: repeat(2, #ef4444) #22c55e;
+    column-rule-width: 2px 6px;
+    column-rule-style: solid dotted;
+    row-rule: 2px dashed #3b82f6;
 }
 
 /* RULE BREAK, INSET, VISIBILITY & OVERLAP CONTROLS */
 .custom-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  column-rule: 3px solid #3b82f6;
-  row-rule: 3px solid #eab308;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    column-rule: 3px solid #3b82f6;
+    row-rule: 3px solid #eab308;
 
-  /* normal | none | intersection */
-  rule-break: intersection;
+    /* normal | none | intersection */
+    rule-break: intersection;
 
-  /* POSITIVE INSETS, NEGATIVE OUTSETS, OR overlap-join */
-  rule-inset: overlap-join;
+    /* POSITIVE INSETS, NEGATIVE OUTSETS, OR overlap-join */
+    rule-inset: overlap-join;
 
-  /* all | around | between */
-  rule-visibility-items: around;
+    /* all | around | between */
+    rule-visibility-items: around;
 
-  /* row-over-column (DEFAULT) | column-over-row */
-  rule-overlap: column-over-row;
+    /* row-over-column (DEFAULT) | column-over-row */
+    rule-overlap: column-over-row;
 }
 
 /* FLEXBOX ITEM DIVIDERS */
 .flex-nav {
-  display: flex;
-  gap: 24px;
-  column-rule: 3px solid #6b7280;
+    display: flex;
+    gap: 24px;
+    column-rule: 3px solid #6b7280;
 }
 
 /* CALENDAR GRID LINES WITHOUT EMPTY-CELL ARTIFACTS */
 .calendar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 1px;
-  rule: 1px solid #9ca3af;
-  rule-inset: overlap-join;
-  rule-visibility-items: around;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    rule: 1px solid #9ca3af;
+    rule-inset: overlap-join;
+    rule-visibility-items: around;
 }

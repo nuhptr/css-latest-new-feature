@@ -1,179 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>scroll-state() Container Queries — CSS Latest Features</title>
-   <link rel="stylesheet" href="./stuck.css" />
-   <link rel="stylesheet" href="./snap.css" />
-   <style>
-      body {
-         font-family: system-ui, -apple-system, sans-serif;
-         background: #0d1117;
-         color: #e6edf3;
-         margin: 0;
-         padding: 2rem;
-         line-height: 1.5;
-      }
-      .back-link {
-         display: inline-block;
-         margin-bottom: 1.5rem;
-         color: #58a6ff;
-         text-decoration: none;
-         font-size: 0.9rem;
-      }
-      .back-link:hover { text-decoration: underline; }
-      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
-      .desc { color: #8b949e; margin: 0 0 1.5rem; }
-      .demo {
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         padding: 1.5rem;
-         max-width: 720px;
-      }
-      .code-panel {
-         margin-top: 1.5rem;
-         max-width: 720px;
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         overflow: hidden;
-      }
-      .code-panel summary {
-         cursor: pointer;
-         padding: 0.85rem 1.15rem;
-         font-weight: 600;
-         font-size: 0.95rem;
-         color: #79c0ff;
-         user-select: none;
-         list-style: none;
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-      }
-      .code-panel summary::after {
-         content: "▼";
-         font-size: 0.75rem;
-         color: #8b949e;
-         transition: transform 150ms;
-      }
-      .code-panel[open] summary::after {
-         transform: rotate(180deg);
-      }
-      .code-panel[open] summary {
-         border-bottom: 1px solid #30363d;
-      }
-      .code-block {
-         border-bottom: 1px solid #21262d;
-      }
-      .code-block:last-child {
-         border-bottom: none;
-      }
-      .code-header {
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-         padding: 0.5rem 1.15rem;
-         background: #0d1117;
-         font-size: 0.8rem;
-         color: #8b949e;
-      }
-      .copy-btn {
-         background: #21262d;
-         color: #e6edf3;
-         border: 1px solid #30363d;
-         border-radius: 6px;
-         padding: 0.2rem 0.6rem;
-         font-size: 0.75rem;
-         cursor: pointer;
-      }
-      .copy-btn:hover {
-         border-color: #58a6ff;
-      }
-      .code-panel pre {
-         margin: 0;
-         padding: 1rem 1.15rem;
-         overflow-x: auto;
-         background: #0d1117;
-         font-size: 0.85rem;
-         line-height: 1.5;
-      }
-      .code-panel code {
-         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-         color: #e6edf3;
-      }
-      .scroll-box { height: 220px; overflow-y: auto; border: 1px solid #30363d; border-radius: 8px; }
-      .header { position: sticky; top: 0; }
-      .header-inner { padding: 0.75rem 1rem; background: #21262d; color: #e6edf3; font-weight: 600; transition: background 200ms; }
-      .filler { height: 520px; padding: 1rem; color: #8b949e; }
-   </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scroll-state() Container Queries — CSS Latest Features</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./stuck.css" />
+    <link rel="stylesheet" href="./snap.css" />
 </head>
 <body>
-   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-   <h1>scroll-state() Container Queries</h1>
-   <p class="desc">Style a sticky header when stuck to the top edge using @container scroll-state(stuck: top).</p>
-   <div class="demo">
-      <div class="scroll-box">
-         <div class="header">
-            <div class="header-inner">Scroll down — I change when stuck!</div>
-         </div>
-         <div class="filler">Scrollable content area...</div>
-      </div>
-   </div>
-   <details class="code-panel">
-      <summary>Show Code (CSS &amp; HTML)</summary>
-      <div class="code-block">
-         <div class="code-header"><span>CSS — stuck.css</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>/* ENABLE SCROLL STATE QUERIES */
+    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+    <h1>scroll-state() Container Queries</h1>
+    <p class="desc">Style a sticky header when stuck to the top edge using @container scroll-state(stuck: top).</p>
+    <div class="demo">
+        <div class="scroll-box">
+            <div class="header">
+                <div class="header-inner">Scroll down — I change when stuck!</div>
+            </div>
+            <div class="filler">Scrollable content area...</div>
+        </div>
+    </div>
+    <details class="code-panel">
+        <summary>Show Code (CSS &amp; HTML)</summary>
+        <div class="code-block">
+            <div class="code-header"><span>CSS — stuck.css</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>/* ENABLE SCROLL STATE QUERIES */
 .header {
-  container-type: scroll-state;
-  container-name: sticky-header;
+    container-type: scroll-state;
+    container-name: sticky-header;
 }
 
 /* STUCK: -- WHEN STICKY ELEMENT IS STUCK */
 @container sticky-header scroll-state(stuck: top) {
-  .header-inner {
-    /* EXAMPLE */
-    background: linear-gradient(to right, #f0f6fc, #c9d1d9);
-  }
+    .header-inner {
+        /* EXAMPLE */
+        background: linear-gradient(to right, #f0f6fc, #c9d1d9);
+    }
 }</code></pre>
-      </div>
-      <div class="code-block">
-         <div class="code-header"><span>CSS — snap.css</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>/* ENABLE SNAP ON EACH ITEM */
+        </div>
+        <div class="code-block">
+            <div class="code-header"><span>CSS — snap.css</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>/* ENABLE SNAP ON EACH ITEM */
 .snap-item {
-  container-type: scroll-snap;
-  container-name: snap-item;
+    container-type: scroll-snap;
+    container-name: snap-item;
 }
 
 /* SNAPEPD: -- WHEN SNAPPED TO SCROLL-SNAP */
 @container snap-item (snapped: x) {
-  .item-inner {
-    opacity: 1;
-    transform: scale(1);
-  }
+    .item-inner {
+        opacity: 1;
+        transform: scale(1);
+    }
 }</code></pre>
-      </div>
-      <div class="code-block">
-         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>&lt;div class=&quot;scroll-box&quot;&gt;
-   &lt;div class=&quot;header&quot;&gt;
-      &lt;div class=&quot;header-inner&quot;&gt;Scroll down — I change when stuck!&lt;/div&gt;
-   &lt;/div&gt;
-   &lt;div class=&quot;filler&quot;&gt;Scrollable content area...&lt;/div&gt;
+        </div>
+        <div class="code-block">
+            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>&lt;div class=&quot;scroll-box&quot;&gt;
+    &lt;div class=&quot;header&quot;&gt;
+        &lt;div class=&quot;header-inner&quot;&gt;Scroll down — I change when stuck!&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;filler&quot;&gt;Scrollable content area...&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-      </div>
-   </details>
-   <script>
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-         btn.addEventListener('click', async () => {
-            const code = btn.closest('.code-block').querySelector('code').textContent;
-            await navigator.clipboard.writeText(code);
-            btn.textContent = 'Copied!';
-            setTimeout(() => (btn.textContent = 'Copy'), 1500);
-         });
-      });
-   </script>
+        </div>
+    </details>
+    <script>
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const code = btn.closest(".code-block").querySelector("code").textContent;
+                await navigator.clipboard.writeText(code);
+                btn.textContent = "Copied!";
+                setTimeout(() => (btn.textContent = "Copy"), 1500);
+            });
+        });
+    </script>
 </body>
 </html>

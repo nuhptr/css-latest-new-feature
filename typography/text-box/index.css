@@ -1,11 +1,11 @@
 /* TRIM NORMAL */
 .text {
-  text-box: normal;
+    text-box: normal;
 }
 
 /* TRIM START */
 .text {
-  text-box: trim-start cap text;
+    text-box: trim-start cap text;
 }
 
 /* TRIM CAP: TRIMS TOP TO CAPITAL LETTER HEIGHT */
@@ -13,14 +13,14 @@
 /* TEXT: DEFAULT, KEEPS HALF-LEADING ABOVE */
 /* EX: TRIMS TOP TO LOWERCASE X HEIGHT */
 .text {
-  text-box: trim-both cap text;
+    text-box: trim-both cap text;
 }
 .text {
-  text-box: trim-both text text;
+    text-box: trim-both text text;
 }
 .text {
-  text-box: trim-both ex text;
+    text-box: trim-both ex text;
 }
 .text {
-  text-box: trim-both cap alphabethic;
+    text-box: trim-both cap alphabethic;
 }

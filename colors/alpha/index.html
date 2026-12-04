@@ -1,134 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>alpha() — CSS Latest Features</title>
-   <link rel="stylesheet" href="./index.css" />
-   <style>
-      body {
-         font-family: system-ui, -apple-system, sans-serif;
-         background: #0d1117;
-         color: #e6edf3;
-         margin: 0;
-         padding: 2rem;
-         line-height: 1.5;
-      }
-      .back-link {
-         display: inline-block;
-         margin-bottom: 1.5rem;
-         color: #58a6ff;
-         text-decoration: none;
-         font-size: 0.9rem;
-      }
-      .back-link:hover { text-decoration: underline; }
-      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
-      .desc { color: #8b949e; margin: 0 0 1.5rem; }
-      .demo {
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         padding: 1.5rem;
-         max-width: 720px;
-      }
-      .code-panel {
-         margin-top: 1.5rem;
-         max-width: 720px;
-         background: #161b22;
-         border: 1px solid #30363d;
-         border-radius: 10px;
-         overflow: hidden;
-      }
-      .code-panel summary {
-         cursor: pointer;
-         padding: 0.85rem 1.15rem;
-         font-weight: 600;
-         font-size: 0.95rem;
-         color: #79c0ff;
-         user-select: none;
-         list-style: none;
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-      }
-      .code-panel summary::after {
-         content: "▼";
-         font-size: 0.75rem;
-         color: #8b949e;
-         transition: transform 150ms;
-      }
-      .code-panel[open] summary::after {
-         transform: rotate(180deg);
-      }
-      .code-panel[open] summary {
-         border-bottom: 1px solid #30363d;
-      }
-      .code-block {
-         border-bottom: 1px solid #21262d;
-      }
-      .code-block:last-child {
-         border-bottom: none;
-      }
-      .code-header {
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-         padding: 0.5rem 1.15rem;
-         background: #0d1117;
-         font-size: 0.8rem;
-         color: #8b949e;
-      }
-      .copy-btn {
-         background: #21262d;
-         color: #e6edf3;
-         border: 1px solid #30363d;
-         border-radius: 6px;
-         padding: 0.2rem 0.6rem;
-         font-size: 0.75rem;
-         cursor: pointer;
-      }
-      .copy-btn:hover {
-         border-color: #58a6ff;
-      }
-      .code-panel pre {
-         margin: 0;
-         padding: 1rem 1.15rem;
-         overflow-x: auto;
-         background: #0d1117;
-         font-size: 0.85rem;
-         line-height: 1.5;
-      }
-      .code-panel code {
-         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-         color: #e6edf3;
-      }
-      .swatches { display: flex; gap: 0.75rem; }
-      .swatch { width: 80px; height: 64px; border-radius: 8px; display: grid; place-items: center; font-weight: 600; border: 1px solid #30363d; }
-   </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alpha() — CSS Latest Features</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./index.css" />
 </head>
 <body>
-   <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
-   <h1>alpha()</h1>
-   <p class="desc">Adjust transparency of any color token while preserving its color space.</p>
-   <div class="demo">
-      <div class="swatches">
-         <div class="swatch swatch-100">100%</div>
-         <div class="swatch swatch-75">75%</div>
-         <div class="swatch swatch-50">50%</div>
-         <div class="swatch swatch-25">25%</div>
-      </div>
-      <div class="alert-danger" style="padding: 0.75rem 1rem; border-radius: 8px; margin-top: 1rem;">
-         Single <code>--danger</code> variable drives text, border, and background opacity.
-      </div>
-      <button class="btn-danger" style="margin-top: 1rem; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">
-         Hover me
-      </button>
-   </div>
-   <details class="code-panel">
-      <summary>Show Code (CSS &amp; HTML)</summary>
-      <div class="code-block">
-         <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>/* ALPHA() - ADJUST TRANSPARENCY OF ANY COLOR WHILE PRESERVING COLOR SPACE */
+    <a class="back-link" href="../../index.html">&larr; Back to all demos</a>
+    <h1>alpha()</h1>
+    <p class="desc">Adjust transparency of any color token while preserving its color space.</p>
+    <div class="demo">
+        <div class="swatches">
+            <div class="swatch swatch-100">100%</div>
+            <div class="swatch swatch-75">75%</div>
+            <div class="swatch swatch-50">50%</div>
+            <div class="swatch swatch-25">25%</div>
+        </div>
+        <div class="alert-danger alert-box">
+            Single <code>--danger</code> variable drives text, border, and background opacity.
+        </div>
+        <button class="btn-danger action-btn" type="button">Hover me</button>
+    </div>
+    <details class="code-panel">
+        <summary>Show Code (CSS &amp; HTML)</summary>
+        <div class="code-block">
+            <div class="code-header"><span>CSS — index.css</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>/* ALPHA() - ADJUST TRANSPARENCY OF ANY COLOR WHILE PRESERVING COLOR SPACE */
 
 :root {
     --brand: #7c3aed;
@@ -171,32 +70,30 @@
 .soft-shadow {
     box-shadow: 0 4px 12px alpha(from var(--brand) / calc(alpha * 0.5));
 }</code></pre>
-      </div>
-      <div class="code-block">
-         <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
-         <pre><code>&lt;div class=&quot;swatches&quot;&gt;
-   &lt;div class=&quot;swatch swatch-100&quot;&gt;100%&lt;/div&gt;
-   &lt;div class=&quot;swatch swatch-75&quot;&gt;75%&lt;/div&gt;
-   &lt;div class=&quot;swatch swatch-50&quot;&gt;50%&lt;/div&gt;
-   &lt;div class=&quot;swatch swatch-25&quot;&gt;25%&lt;/div&gt;
+        </div>
+        <div class="code-block">
+            <div class="code-header"><span>HTML</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>&lt;div class=&quot;swatches&quot;&gt;
+    &lt;div class=&quot;swatch swatch-100&quot;&gt;100%&lt;/div&gt;
+    &lt;div class=&quot;swatch swatch-75&quot;&gt;75%&lt;/div&gt;
+    &lt;div class=&quot;swatch swatch-50&quot;&gt;50%&lt;/div&gt;
+    &lt;div class=&quot;swatch swatch-25&quot;&gt;25%&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;alert-danger&quot; style=&quot;padding: 0.75rem 1rem; border-radius: 8px; margin-top: 1rem;&quot;&gt;
-   Single &lt;code&gt;--danger&lt;/code&gt; variable drives text, border, and background opacity.
+&lt;div class=&quot;alert-danger alert-box&quot;&gt;
+    Single &lt;code&gt;--danger&lt;/code&gt; variable drives text, border, and background opacity.
 &lt;/div&gt;
-&lt;button class=&quot;btn-danger&quot; style=&quot;margin-top: 1rem; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;&quot;&gt;
-   Hover me
-&lt;/button&gt;</code></pre>
-      </div>
-   </details>
-   <script>
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-         btn.addEventListener('click', async () => {
-            const code = btn.closest('.code-block').querySelector('code').textContent;
-            await navigator.clipboard.writeText(code);
-            btn.textContent = 'Copied!';
-            setTimeout(() => (btn.textContent = 'Copy'), 1500);
-         });
-      });
-   </script>
+&lt;button class=&quot;btn-danger action-btn&quot; type=&quot;button&quot;&gt;Hover me&lt;/button&gt;</code></pre>
+        </div>
+    </details>
+    <script>
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const code = btn.closest(".code-block").querySelector("code").textContent;
+                await navigator.clipboard.writeText(code);
+                btn.textContent = "Copied!";
+                setTimeout(() => (btn.textContent = "Copy"), 1500);
+            });
+        });
+    </script>
 </body>
 </html>
