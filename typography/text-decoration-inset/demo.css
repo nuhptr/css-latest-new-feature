@@ -1,0 +1,16 @@
+@import "../../demo.css";
+
+.samples {
+    p {
+        font-size: 1.15rem;
+        margin: 0.85rem 0;
+    }
+
+    .nav-link {
+        color: #58a6ff;
+    }
+
+    .highlight-text {
+        color: #0d1117;
+    }
+}

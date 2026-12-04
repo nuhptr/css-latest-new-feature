@@ -1,0 +1,15 @@
+@import "../../demo.css";
+
+.anchor-stage {
+    padding: 3rem 0;
+    text-align: center;
+
+    .anchor-btn {
+        padding: 0.6rem 1.1rem;
+        border-radius: 6px;
+        border: 1px solid #30363d;
+        background: #21262d;
+        color: #e6edf3;
+        cursor: pointer;
+    }
+}

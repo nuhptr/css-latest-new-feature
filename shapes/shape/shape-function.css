@@ -1,33 +1,30 @@
 /* Using line commands */
 
 .star {
-  clip-path: shape(
-    from 50% 0%,
-    to 61% 35%,
-    to 98% 35%,
-    to 68% 57%,
-    to 79% 91%,
-    to 50% 70%,
-    to 21% 91%,
-    to 32% 57%,
-    to 2% 35%,
-    to 39% 35% close
-  );
+    clip-path: shape(
+        from 50% 0%,
+        line to 61% 35%,
+        line to 98% 35%,
+        line to 68% 57%,
+        line to 79% 91%,
+        line to 50% 70%,
+        line to 21% 91%,
+        line to 32% 57%,
+        line to 2% 35%,
+        line to 39% 35%,
+        close
+    );
 }
 
 /* Using arc commands */
 
 .star-arc {
-  clip-path: shape(
-    from 50% 0%,
-    arc 11% 35% 0deg 1turn,
-    arc 37% 35% 0deg 1turn,
-    arc 68% 57% 0deg 1turn,
-    arc 79% 91% 0deg 1turn,
-    arc 50% 70% 0deg 1turn,
-    arc 21% 91% 0deg 1turn,
-    arc 32% 57% 0deg 1turn,
-    arc 2% 35% 0deg 1turn,
-    arc 39% 35% close
-  );
+    clip-path: shape(
+        from 50% 0%,
+        arc to 100% 50% of 50% ccw,
+        arc to 50% 100% of 50% ccw,
+        arc to 0% 50% of 50% ccw,
+        arc to 50% 0% of 50% ccw,
+        close
+    );
 }

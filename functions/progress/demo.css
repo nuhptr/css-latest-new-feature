@@ -1,0 +1,42 @@
+@import "../../demo.css";
+
+.track {
+    height: 18px;
+    background: #21262d;
+    border-radius: 999px;
+    overflow: hidden;
+
+    .progress-bar {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 100ms linear;
+    }
+}
+
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.fluid-box {
+    resize: horizontal;
+    overflow: auto;
+    border: 1px dashed #30363d;
+    margin-top: 1.25rem;
+    width: 420px;
+    max-width: 100%;
+
+    .fluid-card {
+        display: flex;
+        align-items: center;
+
+        .fluid-avatar {
+            aspect-ratio: 1;
+            background: #58a6ff;
+            flex-shrink: 0;
+        }
+    }
+}

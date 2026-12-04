@@ -2,16 +2,16 @@
 
 /* OLD WAY: SNAPS X AND Y INDEPENDENTLY (CAN LAND IN EMPTY SPACE) */
 .canvas-both {
-  overflow: scroll;
-  scroll-snap-type: both mandatory;
+    overflow: scroll;
+    scroll-snap-type: both mandatory;
 }
 
 /* NEW WAY: SNAPS DIRECTLY TO PAIRED X/Y TARGET COORDINATES */
 .map-viewport {
-  overflow: scroll;
-  scroll-snap-type: pair mandatory;
+    overflow: scroll;
+    scroll-snap-type: pair mandatory;
 }
 
 .map-waypoint {
-  scroll-snap-align: center;
+    scroll-snap-align: center;
 }
